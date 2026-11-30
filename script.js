@@ -48,7 +48,7 @@
   });
 
 
-  // Price categories open on demand; only one category stays expanded.
+  // Accordion: one category at a time, with measured height animation.
   const priceGroups = [...document.querySelectorAll('.price-group')];
   priceGroups.forEach(group => {
     const trigger = group.querySelector('.price-group-title');
@@ -64,20 +64,41 @@
     }
     nodes.forEach(item => content.append(item));
     group.append(content);
-    content.hidden = true;
-    trigger.addEventListener('click', () => {
-      const opening = content.hidden;
-      priceGroups.forEach(other => {
-        const panel = other.querySelector('.price-group-content');
-        const button = other.querySelector('.price-group-title');
-        if (panel) panel.hidden = true;
-        if (button) button.setAttribute('aria-expanded', 'false');
-        other.classList.remove('is-open');
+    content.style.maxHeight = '0px';
+    content.style.opacity = '0';
+    content.style.overflow = 'hidden';
+    content.setAttribute('aria-hidden', 'true');
+
+    const closeGroup = other => {
+      const panel = other.querySelector('.price-group-content');
+      const button = other.querySelector('.price-group-title');
+      if (!panel || !button) return;
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      requestAnimationFrame(() => {
+        panel.style.maxHeight = '0px';
+        panel.style.opacity = '0';
       });
+      panel.setAttribute('aria-hidden', 'true');
+      button.setAttribute('aria-expanded', 'false');
+      other.classList.remove('is-open');
+    };
+
+    trigger.addEventListener('click', () => {
+      const opening = trigger.getAttribute('aria-expanded') !== 'true';
+      priceGroups.forEach(closeGroup);
       if (opening) {
-        content.hidden = false;
+        content.setAttribute('aria-hidden', 'false');
         trigger.setAttribute('aria-expanded', 'true');
         group.classList.add('is-open');
+        content.style.maxHeight = content.scrollHeight + 'px';
+        content.style.opacity = '1';
+        const finish = event => {
+          if (event.propertyName === 'max-height' && trigger.getAttribute('aria-expanded') === 'true') {
+            content.style.maxHeight = 'none';
+            content.removeEventListener('transitionend', finish);
+          }
+        };
+        content.addEventListener('transitionend', finish);
       }
     });
   });
@@ -94,7 +115,7 @@
     link.addEventListener('click', () => {
       const group = document.getElementById(link.dataset.priceLink);
       const trigger = group?.querySelector('.price-group-title');
-      if (trigger && group.querySelector('.price-group-content')?.hidden) trigger.click();
+      if (trigger && trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
       activatePriceCategory(link.dataset.priceLink);
     });
   });
@@ -116,7 +137,7 @@
   if (priceCategoryLinks.some(link => link.dataset.priceLink === initialPriceTarget)) {
     const initialGroup = document.getElementById(initialPriceTarget);
     const initialTrigger = initialGroup?.querySelector('.price-group-title');
-    if (initialTrigger && initialGroup.querySelector('.price-group-content')?.hidden) initialTrigger.click();
+    if (initialTrigger && initialTrigger.getAttribute('aria-expanded') !== 'true') initialTrigger.click();
     activatePriceCategory(initialPriceTarget);
   }
 
