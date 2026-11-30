@@ -93,29 +93,31 @@
     <section class="price-section section-wrap" id="prices">
       <div class="price-heading reveal">
         <div>
-          <p class="eyebrow"><i></i> ПРАЙС SOBRDETAILING</p>
-          <h2>Понятная стоимость.<br><em>Профессиональный уход.</em></h2>
-          <p class="price-intro">Основные услуги и ориентиры по стоимости. Выберите класс автомобиля, чтобы сравнить цены.</p>
+          <p class="eyebrow"><i></i> ПРАЙС SOBRDETAILING · ИРКУТСК</p>
+          <h2>Стоимость<br><em>без лишних вопросов.</em></h2>
+          <p class="price-intro">Выберите направление и сравните стоимость для двух классов автомобилей. Если услуга зависит от состояния машины или объёма работ, это отмечено отдельно.</p>
         </div>
-        <a class="button button-outline price-download-link" href="https://sobrdetailing.ru/price" target="_blank" rel="noopener">Открыть прайс на сайте <span>↗</span></a>
+        <a class="button button-outline price-download-link" href="https://sobrdetailing.ru/price" target="_blank" rel="noopener">Полный прайс на сайте <span>↗</span></a>
       </div>
-      <div class="price-legend reveal">
-        <span><i></i> Цены указаны в рублях</span>
-        <span>Прайс компании от 09.08.2026</span>
-      </div>
-      <div class="price-class-picker reveal" role="group" aria-label="Выберите класс автомобиля">
-        <span class="price-class-label">ПОКАЗАТЬ СТОИМОСТЬ ДЛЯ</span>
-        <div class="price-class-options">
-          <button class="price-class-option is-active" type="button" data-price-class="sedan" aria-pressed="true">Седан</button>
-          <button class="price-class-option" type="button" data-price-class="suv" aria-pressed="false">Джип / SUV</button>
+
+      <div class="price-toolbar reveal">
+        <div class="price-legend">
+          <span><i></i> Стоимость в рублях</span>
+          <span>Опубликованный прайс · 08.09.2026</span>
         </div>
-        <span class="price-class-hint">Вторая цена остаётся рядом для сравнения</span>
+        <nav class="price-categories" aria-label="Категории прайса">
+          <a href="#price-polish">Полировка</a>
+          <a href="#price-film">Плёнка</a>
+          <a href="#price-coatings">Покрытия</a>
+          <a href="#price-detailing">Детейлинг</a>
+        </nav>
       </div>
-      <div class="price-group reveal">
-        <div class="price-group-title"><span>01</span><div><h3>Кузов и полировка</h3><p>Коррекция лакокрасочного покрытия и локальные работы</p></div></div>
+
+      <div class="price-group reveal" id="price-polish">
+        <div class="price-group-title"><span>01</span><div><h3>Полировка и кузов</h3><p>Работы с лакокрасочным покрытием и отдельными элементами</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table" data-active="sedan">
-            <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
+          <table class="price-table">
+            <thead><tr><th scope="col">Услуга</th><th scope="col">Класс 1 · Седан</th><th scope="col">Класс 2 · Джип</th></tr></thead>
             <tbody>
               <tr><th scope="row">Детейлинг-полировка кузова</th><td data-label="Седан">16 000 ₽</td><td data-label="Джип">20 000 ₽</td></tr>
               <tr><th scope="row">Полировка фар</th><td data-label="Седан">1 500 ₽</td><td data-label="Джип">2 500 ₽</td></tr>
@@ -123,66 +125,66 @@
             </tbody>
           </table>
         </div>
-        <p class="price-note">Стоимость полировки кузова зависит от состояния лакокрасочного покрытия. Мойка оплачивается отдельно.</p>
+        <p class="price-note">Стоимость полировки кузова и отдельных деталей зависит от состояния лакокрасочного покрытия и сложности. Мойка оплачивается отдельно.</p>
       </div>
-      <div class="price-group reveal">
-        <div class="price-group-title"><span>02</span><div><h3>Защита кузова и плёнка</h3><p>Керамические покрытия, антигравийная плёнка и комплексы</p></div></div>
+
+      <div class="price-group reveal" id="price-film">
+        <div class="price-group-title"><span>02</span><div><h3>Антигравийная плёнка</h3><p>Защита зон риска, оптики и кузова</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table" data-active="sedan">
-            <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
+          <table class="price-table">
+            <thead><tr><th scope="col">Услуга</th><th scope="col">Класс 1 · Седан</th><th scope="col">Класс 2 · Джип</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Керамика, 1 слой с полировкой</th><td data-label="Седан">28 000 ₽</td><td data-label="Джип">33 000 ₽</td></tr>
-              <tr><th scope="row">Керамика, 2 слоя с полировкой</th><td data-label="Седан">35 000 ₽</td><td data-label="Джип">42 000 ₽</td></tr>
-              <tr><th scope="row">Керамика, 3 слоя с подготовкой и полировкой</th><td data-label="Седан">48 000 ₽</td><td data-label="Джип">55 000 ₽</td></tr>
-              <tr><th scope="row">Жидкое стекло, 1 слой с полировкой</th><td data-label="Седан">25 000 ₽</td><td data-label="Джип">30 000 ₽</td></tr>
               <tr><th scope="row">Бронирование передних фар</th><td data-label="Седан">6 500 ₽</td><td data-label="Джип">10 000 ₽</td></tr>
-              <tr><th scope="row">Бронирование лобового стекла</th><td data-label="Седан">25 000 ₽</td><td data-label="Джип">30 000 ₽</td></tr>
               <tr><th scope="row">Пакет «Оптима городской»</th><td data-label="Седан">35 000 ₽</td><td data-label="Джип">45 000 ₽</td></tr>
-              <tr><th scope="row">Пакет «Городской» с керамикой, 2 слоя</th><td data-label="Седан">110 000 ₽</td><td data-label="Джип">130 000 ₽</td></tr>
-              <tr><th scope="row">Комплекс «Городской», зоны риска</th><td data-label="Седан">75 000 ₽</td><td data-label="Джип">100 000 ₽</td></tr>
+              <tr><th scope="row">Комплекс «Городской» · зоны риска</th><td data-label="Седан">75 000 ₽</td><td data-label="Джип">100 000 ₽</td></tr>
+              <tr><th scope="row">Комплекс «Городской 2» · зоны риска и керамика в 2 слоя</th><td data-label="Седан">110 000 ₽</td><td data-label="Джип">130 000 ₽</td></tr>
               <tr><th scope="row">Полная оклейка кузова</th><td data-label="Седан">200 000 ₽</td><td data-label="Джип">300 000 ₽</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="price-note">Цена зависит от класса и геометрии автомобиля, выбранной плёнки и сложности работ. Для полной оклейки стоимость рассчитывается индивидуально.</p>
+        <p class="price-note">Стоимость зависит от геометрии автомобиля, выбранного материала и сложности оклейки. Полная оклейка рассчитывается индивидуально.</p>
       </div>
-      <div class="price-group reveal">
-        <div class="price-group-title"><span>03</span><div><h3>Салон и уход</h3><p>Деликатная очистка, защита материалов и комплексный уход</p></div></div>
+
+      <div class="price-group reveal" id="price-coatings">
+        <div class="price-group-title"><span>03</span><div><h3>Защитные покрытия</h3><p>Керамика, жидкое стекло и защита стёкол</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table" data-active="sedan">
-            <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
+          <table class="price-table">
+            <thead><tr><th scope="col">Услуга</th><th scope="col">Класс 1 · Седан</th><th scope="col">Класс 2 · Джип</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Керамика · 1 слой с полировкой</th><td data-label="Седан">28 000 ₽</td><td data-label="Джип">33 000 ₽</td></tr>
+              <tr><th scope="row">Керамика · 2 слоя с полировкой</th><td data-label="Седан">35 000 ₽</td><td data-label="Джип">42 000 ₽</td></tr>
+              <tr><th scope="row">Керамика · 3 слоя с подготовкой и полировкой</th><td data-label="Седан">48 000 ₽</td><td data-label="Джип">55 000 ₽</td></tr>
+              <tr><th scope="row">Жидкое стекло · 1 слой с полировкой</th><td data-label="Седан">25 000 ₽</td><td data-label="Джип">30 000 ₽</td></tr>
+              <tr><th scope="row">Бронирование лобового стекла</th><td data-label="Седан">25 000 ₽</td><td data-label="Джип">30 000 ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="price-note">Для нанесения покрытий требуется подготовка поверхности. Мойка оплачивается отдельно, если это указано в условиях конкретной услуги.</p>
+      </div>
+
+      <div class="price-group reveal" id="price-detailing">
+        <div class="price-group-title"><span>04</span><div><h3>Детейлинг и уход</h3><p>Салон, моторный отсек, мойка и локальные работы</p></div></div>
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead><tr><th scope="col">Услуга</th><th scope="col">Класс 1 · Седан</th><th scope="col">Класс 2 · Джип</th></tr></thead>
             <tbody>
               <tr><th scope="row">Детейлинг-химчистка салона</th><td data-label="Седан">18 000 ₽</td><td data-label="Джип">25 000 ₽</td></tr>
               <tr><th scope="row">Нано-защита кожи и текстиля</th><td data-label="Седан">10 000 ₽</td><td data-label="Джип">10 000 ₽</td></tr>
               <tr><th scope="row">Детейлинг-мойка моторного отсека</th><td data-label="Седан">5 000 ₽</td><td data-label="Джип">5 000 ₽</td></tr>
-              <tr><th scope="row">Дезинфекция и озонирование салона</th><td data-label="Седан">3 000 ₽</td><td data-label="Джип">3 500 ₽</td></tr>
+              <tr><th scope="row">Дезинфекция и озонирование</th><td data-label="Седан">3 000 ₽</td><td data-label="Джип">3 500 ₽</td></tr>
               <tr><th scope="row">Детейлинг-мойка</th><td data-label="Седан">5 000 ₽</td><td data-label="Джип">8 000 ₽</td></tr>
-              <tr><th scope="row">Удаление вмятин без окрашивания</th><td data-label="Седан">2 500 ₽</td><td data-label="Джип">3 500 ₽</td></tr>
+              <tr><th scope="row">Удаление вмятин без покраски</th><td data-label="Седан">2 500 ₽</td><td data-label="Джип">3 500 ₽</td></tr>
             </tbody>
           </table>
         </div>
         <p class="price-note">Стоимость химчистки зависит от состояния и степени загрязнения салона. Детейлинг-мойка оплачивается отдельно.</p>
       </div>
-      <div class="price-group reveal">
-        <div class="price-group-title"><span>04</span><div><h3>Дополнительные услуги</h3><p>Стоимость согласуется после уточнения задачи и осмотра</p></div></div>
-        <div class="price-table-wrap">
-          <table class="price-table" data-active="sedan">
-            <tbody>
-              <tr><th scope="row">Защита стёкол составом «Антидождь»</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
-              <tr><th scope="row">Нано-защита дисков</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
-              <tr><th scope="row">Защитное покрытие салона / UPT</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
-              <tr><th scope="row">Полировка декоративных вставок</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
-              <tr><th scope="row">Удаление царапин и сколов</th><td colspan="2" class="price-individual">После оценки повреждений</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="price-note">Для этих позиций отдельные суммы в опубликованной таблице не указаны. Уточните актуальную стоимость у специалистов студии.</p>
-      </div>
+
       <div class="price-footer reveal">
-        <div><span class="price-footer-kicker">НУЖЕН ТОЧНЫЙ РАСЧЁТ?</span><h3>Подберём решение<br><em>под ваш автомобиль.</em></h3><p>Напишите нам, укажите модель автомобиля и желаемую услугу. Поможем сориентироваться по стоимости и согласуем осмотр.</p></div>
+        <div><span class="price-footer-kicker">НЕ НАШЛИ НУЖНУЮ УСЛУГУ?</span><h3>Рассчитаем<br><em>под ваш автомобиль.</em></h3><p>Напишите модель автомобиля и расскажите, что хотите сделать. Специалист уточнит детали, поможет выбрать услугу и сориентирует по стоимости.</p></div>
         <a class="button button-primary" href="https://wa.me/79245419499?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%83%D1%81%D0%BB%D1%83%D0%B3%D0%B8." target="_blank" rel="noopener">Уточнить стоимость <span>↗</span></a>
       </div>
-      <p class="price-disclaimer">Цены приведены по опубликованному прайс-листу компании от 09.08.2026 и могут изменяться. Окончательная стоимость подтверждается после осмотра автомобиля и согласования состава работ.</p>
+      <p class="price-disclaimer">Цены перенесены из опубликованного прайс-листа SOBRDETAILING от 08.09.2026. Они могут изменяться; итоговая стоимость зависит от автомобиля, состояния поверхностей и согласованного состава работ. Перед публикацией владелец должен подтвердить актуальность цен.</p>
     </section>
 
     <section class="works section-wrap" id="works">
