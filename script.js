@@ -89,6 +89,37 @@
     });
   });
 
+
+  // Local FAQ assistant: preset answers only, no external messaging services.
+  const faqLauncher = document.getElementById('faqLauncher');
+  const faqPanel = document.getElementById('faqPanel');
+  const faqClose = document.getElementById('faqClose');
+  const faqMessages = document.getElementById('faqMessages');
+  const faqAnswers = {
+    services: 'В макете представлены детейлинг-полировка, антигравийная плёнка, керамические и другие защитные покрытия, химчистка и защита салона, уход за моторным отсеком и удаление вмятин без покраски.',
+    price: 'Откройте раздел «Цены» и выберите категорию. В прайсе показаны цены для седана и джипа. Итоговую стоимость студия уточняет после осмотра автомобиля. Актуальность сумм перед публикацией нужно подтвердить у владельца.',
+    locations: 'Указаны две локации: Иркутск, ул. Коммунистическая, 65/1 и мкр. Берёзовый, 63 (Академгородок). Время визита согласуется заранее.',
+    booking: 'Студия работает по предварительной записи. Позвоните по номеру +7 (924) 541-94-99 или +7 (3952) 499-499. В этом демо помощник не отправляет заявки и не подключён к CRM.',
+    hours: 'На официальном сайте указано время работы с 10:00 до 20:00. Перед визитом рекомендуем подтвердить удобное время по телефону.'
+  };
+  const setFaqOpen = open => {
+    if (!faqPanel || !faqLauncher) return;
+    faqPanel.hidden = !open;
+    faqLauncher.setAttribute('aria-expanded', String(open));
+    if (open) faqClose?.focus();
+  };
+  faqLauncher?.addEventListener('click', () => setFaqOpen(faqPanel.hidden));
+  faqClose?.addEventListener('click', () => { setFaqOpen(false); faqLauncher?.focus(); });
+  document.querySelectorAll('[data-faq]').forEach(button => button.addEventListener('click', () => {
+    if (!faqMessages) return;
+    const answer = faqAnswers[button.dataset.faq];
+    if (!answer) return;
+    const bubble = document.createElement('p');
+    bubble.className = 'faq-bubble';
+    bubble.textContent = answer;
+    faqMessages.replaceChildren(bubble);
+  }));
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightboxImage');
   const closeButton = document.getElementById('lightboxClose');
