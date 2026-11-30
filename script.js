@@ -48,6 +48,25 @@
   });
 
 
+  // Category cards open the matching accordion and scroll it into view.
+  document.querySelectorAll('[data-price-target]').forEach(card => {
+    card.addEventListener('click', event => {
+      event.preventDefault();
+      const target = document.getElementById(card.dataset.priceTarget);
+      const trigger = target?.querySelector('.price-group-title');
+      if (!target || !trigger) return;
+
+      if (trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
+      document.querySelectorAll('.price-category-card').forEach(item => {
+        item.classList.toggle('is-active', item === card);
+      });
+      target.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+  });
+
   // Each price group wraps only its own table and note.
   const priceGroups = [...document.querySelectorAll('.price-group')];
 
