@@ -202,33 +202,4 @@
     if (event.key === 'Escape') closeLightbox();
   });
 
-  // Individual service accordions inside each pricing category.
-  document.querySelectorAll('.price-table tbody tr').forEach((row, index) => {
-    const heading = row.querySelector('th[scope="row"]');
-    if (!heading) return;
-    const label = heading.textContent.trim();
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'price-service-trigger';
-    button.setAttribute('aria-expanded', 'false');
-    button.innerHTML = '<span class="price-service-name"></span><span class="price-service-icon" aria-hidden="true">+</span>';
-    button.querySelector('.price-service-name').textContent = label;
-    const panelId = 'price-service-' + (index + 1);
-    button.setAttribute('aria-controls', panelId);
-    heading.replaceChildren(button);
-    row.id = panelId;
-    row.classList.add('price-service-row');
-    row.querySelectorAll('td').forEach(cell => {
-      cell.setAttribute('aria-hidden', 'true');
-    });
-    button.addEventListener('click', () => {
-      const expanded = button.getAttribute('aria-expanded') === 'true';
-      button.setAttribute('aria-expanded', String(!expanded));
-      row.classList.toggle('is-expanded', !expanded);
-      row.querySelectorAll('td').forEach(cell => {
-        cell.setAttribute('aria-hidden', String(expanded));
-      });
-    });
-  });
-
 })();
