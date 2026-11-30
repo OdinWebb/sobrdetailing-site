@@ -250,3 +250,37 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .price-class-option{transition:none}
 }
+
+
+/* Price list: clear navigation and precise mobile layout */
+.price-toolbar{margin:0 0 10px}
+.price-toolbar .price-legend{margin-bottom:18px}
+.price-categories{display:flex;flex-wrap:wrap;gap:8px}
+.price-categories a{display:inline-flex;align-items:center;min-height:38px;padding:0 15px;border:1px solid #344354;color:#c5d0dc;font-size:10px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;transition:background .25s cubic-bezier(.2,.7,.2,1),border-color .25s,color .25s}
+.price-categories a:hover,.price-categories a:focus-visible{background:#1b2b40;border-color:#7899c5;color:#fff}
+.price-group{scroll-margin-top:100px}
+.price-group-title{grid-template-columns:48px minmax(0,1fr)}
+.price-group-title>span{display:inline-flex;width:32px;height:32px;align-items:center;justify-content:center;border:1px solid #486486;background:#111b27}
+.price-table-wrap{border-color:#3a4654;background:#0d1219}
+.price-table thead th{padding:17px 20px;background:#141e2a;color:#a9c5e9}
+.price-table tbody tr{transition:background .28s cubic-bezier(.2,.7,.2,1)}
+.price-table tbody tr:hover{background:#172231}
+.price-table tbody th{padding:18px 20px;color:#f0f3f7;font-size:13px}
+.price-table tbody td{padding:18px 20px;color:#dce8f8;font-size:16px;font-variant-numeric:tabular-nums}
+.price-note{max-width:900px;margin-top:16px;color:#aab6c3;font-size:11px}
+.price-footer{border-color:#40536a;background:#121d2a}
+.price-disclaimer{max-width:980px;color:#929eac}
+@media(max-width:760px){
+ .price-categories{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .price-categories a{justify-content:center;padding:0 8px;min-height:42px;font-size:9px}
+ .price-group-title{grid-template-columns:34px minmax(0,1fr)}
+ .price-table tbody tr{grid-template-columns:1fr 1fr;padding:12px 0}
+ .price-table tbody th{font-size:13px;line-height:1.5;padding:7px 13px 10px}
+ .price-table tbody td{padding:8px 13px 5px;font-size:15px}
+ .price-table tbody td::before{font-size:9px;color:#a9c5e9}
+ .price-note{font-size:11px;line-height:1.65}
+ .price-footer{margin-top:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .price-categories a,.price-table tbody tr{transition:none}
+}
