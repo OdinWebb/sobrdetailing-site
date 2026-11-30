@@ -103,10 +103,18 @@
         <span><i></i> Цены указаны в рублях</span>
         <span>Прайс компании от 09.08.2026</span>
       </div>
+      <div class="price-class-picker reveal" role="group" aria-label="Выберите класс автомобиля">
+        <span class="price-class-label">ПОКАЗАТЬ СТОИМОСТЬ ДЛЯ</span>
+        <div class="price-class-options">
+          <button class="price-class-option is-active" type="button" data-price-class="sedan" aria-pressed="true">Седан</button>
+          <button class="price-class-option" type="button" data-price-class="suv" aria-pressed="false">Джип / SUV</button>
+        </div>
+        <span class="price-class-hint">Вторая цена остаётся рядом для сравнения</span>
+      </div>
       <div class="price-group reveal">
         <div class="price-group-title"><span>01</span><div><h3>Кузов и полировка</h3><p>Коррекция лакокрасочного покрытия и локальные работы</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table" data-active="sedan">
             <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
             <tbody>
               <tr><th scope="row">Детейлинг-полировка кузова</th><td data-label="Седан">16 000 ₽</td><td data-label="Джип">20 000 ₽</td></tr>
@@ -120,7 +128,7 @@
       <div class="price-group reveal">
         <div class="price-group-title"><span>02</span><div><h3>Защита кузова и плёнка</h3><p>Керамические покрытия, антигравийная плёнка и комплексы</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table" data-active="sedan">
             <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
             <tbody>
               <tr><th scope="row">Керамика, 1 слой с полировкой</th><td data-label="Седан">28 000 ₽</td><td data-label="Джип">33 000 ₽</td></tr>
@@ -141,7 +149,7 @@
       <div class="price-group reveal">
         <div class="price-group-title"><span>03</span><div><h3>Салон и уход</h3><p>Деликатная очистка, защита материалов и комплексный уход</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table" data-active="sedan">
             <thead><tr><th>Услуга</th><th>Седан</th><th>Джип</th></tr></thead>
             <tbody>
               <tr><th scope="row">Детейлинг-химчистка салона</th><td data-label="Седан">18 000 ₽</td><td data-label="Джип">25 000 ₽</td></tr>
@@ -158,7 +166,7 @@
       <div class="price-group reveal">
         <div class="price-group-title"><span>04</span><div><h3>Дополнительные услуги</h3><p>Стоимость согласуется после уточнения задачи и осмотра</p></div></div>
         <div class="price-table-wrap">
-          <table class="price-table">
+          <table class="price-table" data-active="sedan">
             <tbody>
               <tr><th scope="row">Защита стёкол составом «Антидождь»</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
               <tr><th scope="row">Нано-защита дисков</th><td colspan="2" class="price-individual">Уточнить стоимость</td></tr>
