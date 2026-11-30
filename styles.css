@@ -978,3 +978,13 @@ body{font-size:16px;line-height:1.68;color:var(--text);-webkit-font-smoothing:an
  .work-grid-more .work-item.work-large{grid-column:span 1}
  .work-grid-more .work-item:last-child:nth-child(odd){grid-column:1/-1}
 }
+
+
+/* Exact row completion for both five-image portfolio sets. */
+@media(min-width:761px){
+ .work-grid:not(.work-grid-more) .work-item:last-child:nth-child(odd){grid-column:span 2}
+ .work-grid-more .work-item:last-child:nth-child(odd){grid-column:span 4}
+}
+@media(max-width:760px){
+ .work-grid-more .work-item:last-child:nth-child(odd){grid-column:1/-1}
+}
