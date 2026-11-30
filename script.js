@@ -47,6 +47,48 @@
     });
   });
 
+
+  // Price categories open on demand; only one category stays expanded.
+  const priceGroups = [...document.querySelectorAll('.price-group')];
+  priceGroups.forEach(group => {
+    const trigger = group.querySelector('.price-group-title');
+    if (!trigger) return;
+    const content = document.createElement('div');
+    content.className = 'price-group-content';
+    const nodes = [];
+    let node = trigger.nextElementSibling;
+    while (node && !node.classList.contains('price-group-title')) {
+      const next = node.nextElementSibling;
+      nodes.push(node);
+      node = next;
+    }
+    nodes.forEach(item => content.append(item));
+    group.append(content);
+    content.hidden = true;
+    trigger.addEventListener('click', () => {
+      const opening = content.hidden;
+      priceGroups.forEach(other => {
+        const panel = other.querySelector('.price-group-content');
+        const button = other.querySelector('.price-group-title');
+        if (panel) panel.hidden = true;
+        if (button) button.setAttribute('aria-expanded', 'false');
+        other.classList.remove('is-open');
+      });
+      if (opening) {
+        content.hidden = false;
+        trigger.setAttribute('aria-expanded', 'true');
+        group.classList.add('is-open');
+      }
+    });
+  });
+  document.querySelectorAll('.price-categories a').forEach(link => {
+    link.addEventListener('click', event => {
+      const group = document.querySelector(link.getAttribute('href'));
+      const trigger = group?.querySelector('.price-group-title');
+      if (trigger && group.querySelector('.price-group-content')?.hidden) trigger.click();
+    });
+  });
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightboxImage');
   const closeButton = document.getElementById('lightboxClose');
