@@ -1,4 +1,24 @@
 (() => {
+
+  // Accessible hero photo carousel: three distinct studio images, no autoplay.
+  const heroCarousel = document.getElementById('heroCarousel');
+  if (heroCarousel) {
+    const slides = [...heroCarousel.querySelectorAll('.hero-photo')];
+    const count = document.getElementById('heroCount');
+    let active = 0;
+    const showSlide = index => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === active);
+        slide.setAttribute('aria-hidden', String(i !== active));
+      });
+      if (count) count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    };
+    document.getElementById('heroPrev')?.addEventListener('click', () => showSlide(active - 1));
+    document.getElementById('heroNext')?.addEventListener('click', () => showSlide(active + 1));
+    showSlide(0);
+  }
+
   const menuButton = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
 
@@ -47,81 +67,6 @@
     });
   });
 
-
-  // Each price group wraps only its own table and note.
-  const priceGroups = [...document.querySelectorAll('.price-group')];
-
-  priceGroups.forEach(group => {
-    const trigger = group.querySelector('.price-group-title');
-    if (!trigger) return;
-
-    const content = document.createElement('div');
-    content.className = 'price-group-content';
-
-    let node = trigger.nextElementSibling;
-    while (node && node.parentElement === group) {
-      const next = node.nextElementSibling;
-      content.append(node);
-      node = next;
-    }
-
-    group.append(content);
-    content.style.maxHeight = '0px';
-    content.style.opacity = '0';
-    content.style.overflow = 'hidden';
-    content.setAttribute('aria-hidden', 'true');
-
-    const closeGroup = other => {
-      const panel = other.querySelector('.price-group-content');
-      const button = other.querySelector('.price-group-title');
-      if (!panel || !button || button.getAttribute('aria-expanded') !== 'true') return;
-
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-      panel.offsetHeight;
-      requestAnimationFrame(() => {
-        panel.style.maxHeight = '0px';
-        panel.style.opacity = '0';
-      });
-
-      panel.setAttribute('aria-hidden', 'true');
-      button.setAttribute('aria-expanded', 'false');
-      other.classList.remove('is-open');
-    };
-
-    const openGroup = other => {
-      const panel = other.querySelector('.price-group-content');
-      const button = other.querySelector('.price-group-title');
-      if (!panel || !button) return;
-
-      panel.setAttribute('aria-hidden', 'false');
-      button.setAttribute('aria-expanded', 'true');
-      other.classList.add('is-open');
-      panel.style.maxHeight = panel.scrollHeight + 'px';
-      panel.style.opacity = '1';
-
-      const finish = event => {
-        if (event.propertyName !== 'max-height' || button.getAttribute('aria-expanded') !== 'true') return;
-        panel.style.maxHeight = 'none';
-        panel.removeEventListener('transitionend', finish);
-      };
-      panel.addEventListener('transitionend', finish);
-    };
-
-    trigger.addEventListener('click', () => {
-      const shouldOpen = trigger.getAttribute('aria-expanded') !== 'true';
-
-      priceGroups.forEach(other => {
-        if (other !== group) closeGroup(other);
-      });
-
-      if (shouldOpen) openGroup(group);
-      else closeGroup(group);
-    });
-
-    const panelId = `${group.id}-content`;
-    content.id = panelId;
-    trigger.setAttribute('aria-controls', panelId);
-  });
 
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
