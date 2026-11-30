@@ -284,3 +284,27 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  .price-categories a,.price-table tbody tr{transition:none}
 }
+
+
+/* Compact, accessible price accordion */
+.price-group{padding:0;margin:0;border-bottom:1px solid #ffffff24;scroll-margin-top:100px}
+.price-group-title{width:100%;display:grid;grid-template-columns:48px minmax(0,1fr) 36px;align-items:center;gap:18px;padding:25px 8px;background:transparent;border:0;color:var(--text);text-align:left;cursor:pointer}
+.price-group-title:hover,.price-group-title:focus-visible{background:#ffffff06}
+.price-group-copy{display:grid;gap:7px}
+.price-group-copy strong{font:600 clamp(21px,2.5vw,29px)/1.15 var(--display);letter-spacing:-.04em}
+.price-group-copy small{font:400 12px/1.5 var(--sans);color:#a6b3c1}
+.price-toggle{width:32px;height:32px;display:grid;place-items:center;border:1px solid #597ba9;color:#b9d2f5;font:400 23px/1 var(--sans);transition:transform .25s,background .25s}
+.price-group.is-open .price-toggle{background:#29466c;transform:rotate(45deg)}
+.price-group-content{padding:0 0 30px}
+.price-group-content[hidden]{display:none}
+.price-group .price-table-wrap{margin:0}
+.price-group .price-note{margin:14px 0 24px}
+.price-categories a{cursor:pointer}
+.contact-band{scroll-margin-top:100px}
+@media(max-width:760px){
+ .price-group-title{grid-template-columns:34px minmax(0,1fr) 32px;gap:10px;padding:21px 4px}
+ .price-group-copy strong{font-size:20px}
+ .price-group-copy small{font-size:11px}
+ .price-group-content{padding-bottom:18px}
+}
+@media(prefers-reduced-motion:reduce){.price-toggle{transition:none}}
