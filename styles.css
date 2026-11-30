@@ -766,3 +766,99 @@ p,small,li,.service-body,.price-note,.price-table th,.location-card-copy{
  .location-actions{display:grid;grid-template-columns:1fr;gap:6px}
  .location-map,.location-map iframe{min-height:210px}
 }
+
+
+/* Individual price rows: compact service label, animated sedan/SUV prices. */
+.price-section .price-table tbody tr.price-service-row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  border:0;
+  border-bottom:1px solid #ffffff16;
+  background:transparent;
+  transition:background .22s ease;
+}
+.price-section .price-table tbody tr.price-service-row:hover{
+  background:#182536;
+  transform:none;
+}
+.price-section .price-table tbody tr.price-service-row th{
+  display:block;
+  grid-column:1;
+  padding:0;
+  border:0;
+}
+.price-service-trigger{
+  width:100%;
+  min-width:0;
+  min-height:58px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  padding:15px 20px;
+  border:0;
+  background:transparent;
+  color:#e8edf4;
+  text-align:left;
+  cursor:pointer;
+  font:600 13px/1.5 var(--sans);
+  transition:color .2s ease,background .2s ease;
+}
+.price-service-trigger:hover,
+.price-service-trigger:focus-visible{color:#fff;background:#ffffff06}
+.price-service-trigger:focus-visible{outline:2px solid #9fc5f2;outline-offset:-3px}
+.price-service-name{min-width:0;overflow-wrap:anywhere}
+.price-service-icon{
+  flex:0 0 26px;
+  width:26px;height:26px;
+  display:grid;place-items:center;
+  border:1px solid #465d78;
+  color:#a9c8f1;
+  font:400 19px/1 var(--sans);
+  transition:transform .3s ease,background .3s ease,border-color .3s ease;
+}
+.price-service-trigger[aria-expanded="true"] .price-service-icon{
+  transform:rotate(45deg);
+  background:#477fc5;
+  border-color:#477fc5;
+  color:#fff;
+}
+.price-section .price-table tbody tr.price-service-row td{
+  display:none;
+  min-width:0;
+  padding:0 20px 17px;
+  border:0;
+  text-align:left;
+  white-space:normal;
+  font:650 16px/1.35 var(--display);
+  color:#eaf2fc;
+}
+.price-section .price-table tbody tr.price-service-row.is-expanded td{
+  display:block;
+  animation:priceReveal .32s cubic-bezier(.2,.7,.2,1) both;
+}
+.price-section .price-table tbody tr.price-service-row.is-expanded td:nth-of-type(2){animation-delay:.05s}
+.price-section .price-table tbody tr.price-service-row td::before{
+  display:block;
+  margin:0 0 5px;
+  color:#91a9c7;
+  font:700 9px/1.3 var(--sans);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+.price-section .price-table tbody tr.price-service-row td+td{border:0}
+@keyframes priceReveal{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:760px){
+  .price-service-trigger{min-height:55px;padding:13px 14px;font-size:12px}
+  .price-section .price-table tbody tr.price-service-row td{
+    padding:0 14px 14px;
+    font-size:15px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .price-service-trigger,.price-service-icon{transition:none}
+  .price-section .price-table tbody tr.price-service-row.is-expanded td{animation:none}
+}
