@@ -1,4 +1,24 @@
 (() => {
+
+  // Accessible hero photo carousel: three distinct studio images, no autoplay.
+  const heroCarousel = document.getElementById('heroCarousel');
+  if (heroCarousel) {
+    const slides = [...heroCarousel.querySelectorAll('.hero-photo')];
+    const count = document.getElementById('heroCount');
+    let active = 0;
+    const showSlide = index => {
+      active = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === active);
+        slide.setAttribute('aria-hidden', String(i !== active));
+      });
+      if (count) count.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    };
+    document.getElementById('heroPrev')?.addEventListener('click', () => showSlide(active - 1));
+    document.getElementById('heroNext')?.addEventListener('click', () => showSlide(active + 1));
+    showSlide(0);
+  }
+
   const menuButton = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
 
