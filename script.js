@@ -30,6 +30,23 @@
     reveals.forEach(item => item.classList.add('visible'));
   }
 
+  const priceClassButtons = document.querySelectorAll('[data-price-class]');
+  const priceTables = document.querySelectorAll('.price-table');
+
+  priceClassButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const selectedClass = button.dataset.priceClass;
+      priceClassButtons.forEach(option => {
+        const active = option === button;
+        option.classList.toggle('is-active', active);
+        option.setAttribute('aria-pressed', String(active));
+      });
+      priceTables.forEach(table => {
+        table.dataset.active = selectedClass;
+      });
+    });
+  });
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightboxImage');
   const closeButton = document.getElementById('lightboxClose');
