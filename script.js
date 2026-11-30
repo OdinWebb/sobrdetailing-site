@@ -81,13 +81,44 @@
       }
     });
   });
-  document.querySelectorAll('.price-categories a').forEach(link => {
-    link.addEventListener('click', event => {
-      const group = document.querySelector(link.getAttribute('href'));
+  const priceCategoryLinks = [...document.querySelectorAll('[data-price-link]')];
+  const activatePriceCategory = id => {
+    priceCategoryLinks.forEach(link => {
+      const active = link.dataset.priceLink === id;
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  priceCategoryLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const group = document.getElementById(link.dataset.priceLink);
       const trigger = group?.querySelector('.price-group-title');
       if (trigger && group.querySelector('.price-group-content')?.hidden) trigger.click();
+      activatePriceCategory(link.dataset.priceLink);
     });
   });
+  priceGroups.forEach(group => {
+    const trigger = group.querySelector('.price-group-title');
+    const panel = group.querySelector('.price-group-content');
+    if (!trigger || !panel) return;
+    const panelId = `${group.id}-content`;
+    panel.id = panelId;
+    trigger.setAttribute('aria-controls', panelId);
+    trigger.addEventListener('click', () => {
+      window.setTimeout(() => {
+        if (!panel.hidden) activatePriceCategory(group.id);
+        else if (document.activeElement === trigger) activatePriceCategory('');
+      }, 0);
+    });
+  });
+  const initialPriceTarget = location.hash.slice(1);
+  if (priceCategoryLinks.some(link => link.dataset.priceLink === initialPriceTarget)) {
+    const initialGroup = document.getElementById(initialPriceTarget);
+    const initialTrigger = initialGroup?.querySelector('.price-group-title');
+    if (initialTrigger && initialGroup.querySelector('.price-group-content')?.hidden) initialTrigger.click();
+    activatePriceCategory(initialPriceTarget);
+  }
 
 
   // Local FAQ assistant: preset answers only, no external messaging services.
