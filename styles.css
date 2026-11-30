@@ -609,3 +609,39 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .price-section .price-table tbody tr{transition:none}
 }
+
+
+/* Focused refinement: single-column price index, fluid accordion, legible portfolio captions */
+.price-categories{grid-template-columns:1fr;gap:10px;max-width:900px;margin-inline:auto}
+.price-category-card{min-height:88px;grid-template-columns:38px minmax(0,1fr) 32px;padding:17px 22px}
+.price-category-copy strong{font-size:16px}
+.price-category-copy small{font-size:12px;line-height:1.5}
+.price-group-content{display:block;padding:0 0 24px;max-height:0;opacity:0;overflow:hidden;transition:max-height .48s cubic-bezier(.22,.75,.25,1),opacity .28s ease}
+.price-group.is-open .price-group-content{padding-top:4px}
+.price-group-title{width:100%;text-align:left}
+.price-group-title:focus-visible,.price-category-card:focus-visible{outline:2px solid #9fc5f2;outline-offset:4px}
+.price-section .price-group-content{padding-bottom:22px}
+.price-section .price-group-title{border-top:1px solid #ffffff16}
+.price-section .price-group.is-open .price-group-title{border-color:#668ab7}
+.price-section .price-group.is-open .price-toggle{transform:rotate(45deg);color:#d8e8fb}
+.price-section .price-legend{font-size:12px;letter-spacing:0;color:#c0cad6}
+.price-section .price-disclaimer{font-size:12px;color:#aab6c3;line-height:1.7}
+.work-item::after{inset:35% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(5,9,14,.32) 35%,rgba(5,9,14,.94) 100%)}
+.work-caption{left:22px;right:22px;bottom:20px;gap:9px}
+.work-caption b{display:block;max-width:90%;font:700 clamp(14px,1.3vw,18px)/1.25 var(--display);letter-spacing:.035em;color:#fff;text-shadow:0 2px 18px #000}
+.work-caption>span{display:flex;align-items:center;gap:8px;color:#d5e2f2;font:600 11px/1.4 var(--sans);letter-spacing:.025em}
+.work-caption>span i{font-style:normal;color:#a9c9f2;font-size:15px}
+.work-item img{filter:brightness(.86) saturate(.82)}
+.work-item:hover img{filter:brightness(.96) saturate(.92)}
+@media(max-width:760px){
+ .price-categories{grid-template-columns:1fr;gap:8px}
+ .price-category-card{min-height:78px;padding:13px 15px}
+ .price-category-copy strong{font-size:14px}
+ .price-category-copy small{font-size:11px}
+ .work-caption{left:14px;right:14px;bottom:14px}
+ .work-caption b{font-size:12px}
+ .work-caption>span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+ .price-group-content{transition:none}
+}
