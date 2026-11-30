@@ -645,3 +645,78 @@ img{max-width:100%}
 @media(prefers-reduced-motion:reduce){
  .price-group-content{transition:none}
 }
+
+
+/* Final price-list polish: contained typography and tactile category cards. */
+.price-categories{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  width:100%;
+  max-width:900px;
+  margin:8px 0 28px;
+}
+.price-category-card{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:82px;
+  grid-template-columns:36px minmax(0,1fr) 30px;
+  gap:14px;
+  padding:16px 20px;
+  border-radius:3px;
+  overflow:hidden;
+}
+.price-category-copy{min-width:0;overflow-wrap:anywhere}
+.price-category-copy strong{
+  display:block;
+  max-width:100%;
+  font:600 clamp(14px,1.45vw,16px)/1.35 var(--display);
+  letter-spacing:-.02em;
+  overflow-wrap:anywhere;
+}
+.price-category-copy small{
+  display:block;
+  max-width:100%;
+  font:400 11px/1.5 var(--sans);
+  overflow-wrap:anywhere;
+}
+.price-category-arrow{flex:0 0 28px}
+.price-group-title{min-width:0}
+.price-group-copy{min-width:0}
+.price-group-copy strong,.price-group-copy small{overflow-wrap:anywhere}
+.price-section .price-table-wrap{max-width:100%;overflow:hidden}
+.price-section .price-table{width:100%;table-layout:fixed}
+.price-section .price-table thead th:first-child{width:58%}
+.price-section .price-table thead th:not(:first-child){width:21%}
+.price-section .price-table tbody th{
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.price-section .price-table tbody td{
+  padding-inline:clamp(8px,1.5vw,22px);
+  font-size:clamp(13px,1.25vw,16px);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:760px){
+  .price-categories{gap:8px;margin:4px 0 20px}
+  .price-category-card{
+    min-height:74px;
+    grid-template-columns:30px minmax(0,1fr) 26px;
+    gap:10px;
+    padding:12px 13px;
+  }
+  .price-category-number{width:28px;height:28px;font-size:9px}
+  .price-category-copy strong{font-size:13px;line-height:1.35}
+  .price-category-copy small{font-size:10px;line-height:1.4}
+  .price-section .price-table tbody th{overflow-wrap:anywhere}
+  .price-section .price-table tbody td{
+    min-width:0;
+    padding:10px 10px 12px;
+    font-size:clamp(13px,3.8vw,15px);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .price-category-card,.price-category-arrow{transition:none}
+}
