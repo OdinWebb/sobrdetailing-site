@@ -48,21 +48,23 @@
   });
 
 
-  // Accordion: one category at a time, with measured height animation.
+  // Each price group wraps only its own table and note.
   const priceGroups = [...document.querySelectorAll('.price-group')];
+
   priceGroups.forEach(group => {
     const trigger = group.querySelector('.price-group-title');
     if (!trigger) return;
+
     const content = document.createElement('div');
     content.className = 'price-group-content';
-    const nodes = [];
+
     let node = trigger.nextElementSibling;
-    while (node && !node.classList.contains('price-group-title')) {
+    while (node && node.parentElement === group) {
       const next = node.nextElementSibling;
-      nodes.push(node);
+      content.append(node);
       node = next;
     }
-    nodes.forEach(item => content.append(item));
+
     group.append(content);
     content.style.maxHeight = '0px';
     content.style.opacity = '0';
@@ -72,75 +74,54 @@
     const closeGroup = other => {
       const panel = other.querySelector('.price-group-content');
       const button = other.querySelector('.price-group-title');
-      if (!panel || !button) return;
+      if (!panel || !button || button.getAttribute('aria-expanded') !== 'true') return;
+
       panel.style.maxHeight = panel.scrollHeight + 'px';
+      panel.offsetHeight;
       requestAnimationFrame(() => {
         panel.style.maxHeight = '0px';
         panel.style.opacity = '0';
       });
+
       panel.setAttribute('aria-hidden', 'true');
       button.setAttribute('aria-expanded', 'false');
       other.classList.remove('is-open');
     };
 
-    trigger.addEventListener('click', () => {
-      const opening = trigger.getAttribute('aria-expanded') !== 'true';
-      priceGroups.forEach(closeGroup);
-      if (opening) {
-        content.setAttribute('aria-hidden', 'false');
-        trigger.setAttribute('aria-expanded', 'true');
-        group.classList.add('is-open');
-        content.style.maxHeight = content.scrollHeight + 'px';
-        content.style.opacity = '1';
-        const finish = event => {
-          if (event.propertyName === 'max-height' && trigger.getAttribute('aria-expanded') === 'true') {
-            content.style.maxHeight = 'none';
-            content.removeEventListener('transitionend', finish);
-          }
-        };
-        content.addEventListener('transitionend', finish);
-      }
-    });
-  });
-  const priceCategoryLinks = [...document.querySelectorAll('[data-price-link]')];
-  const activatePriceCategory = id => {
-    priceCategoryLinks.forEach(link => {
-      const active = link.dataset.priceLink === id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  };
-  priceCategoryLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      const group = document.getElementById(link.dataset.priceLink);
-      const trigger = group?.querySelector('.price-group-title');
-      if (trigger && trigger.getAttribute('aria-expanded') !== 'true') trigger.click();
-      activatePriceCategory(link.dataset.priceLink);
-    });
-  });
-  priceGroups.forEach(group => {
-    const trigger = group.querySelector('.price-group-title');
-    const panel = group.querySelector('.price-group-content');
-    if (!trigger || !panel) return;
-    const panelId = `${group.id}-content`;
-    panel.id = panelId;
-    trigger.setAttribute('aria-controls', panelId);
-    trigger.addEventListener('click', () => {
-      window.setTimeout(() => {
-        if (!panel.hidden) activatePriceCategory(group.id);
-        else if (document.activeElement === trigger) activatePriceCategory('');
-      }, 0);
-    });
-  });
-  const initialPriceTarget = location.hash.slice(1);
-  if (priceCategoryLinks.some(link => link.dataset.priceLink === initialPriceTarget)) {
-    const initialGroup = document.getElementById(initialPriceTarget);
-    const initialTrigger = initialGroup?.querySelector('.price-group-title');
-    if (initialTrigger && initialTrigger.getAttribute('aria-expanded') !== 'true') initialTrigger.click();
-    activatePriceCategory(initialPriceTarget);
-  }
+    const openGroup = other => {
+      const panel = other.querySelector('.price-group-content');
+      const button = other.querySelector('.price-group-title');
+      if (!panel || !button) return;
 
+      panel.setAttribute('aria-hidden', 'false');
+      button.setAttribute('aria-expanded', 'true');
+      other.classList.add('is-open');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+      panel.style.opacity = '1';
+
+      const finish = event => {
+        if (event.propertyName !== 'max-height' || button.getAttribute('aria-expanded') !== 'true') return;
+        panel.style.maxHeight = 'none';
+        panel.removeEventListener('transitionend', finish);
+      };
+      panel.addEventListener('transitionend', finish);
+    };
+
+    trigger.addEventListener('click', () => {
+      const shouldOpen = trigger.getAttribute('aria-expanded') !== 'true';
+
+      priceGroups.forEach(other => {
+        if (other !== group) closeGroup(other);
+      });
+
+      if (shouldOpen) openGroup(group);
+      else closeGroup(group);
+    });
+
+    const panelId = `${group.id}-content`;
+    content.id = panelId;
+    trigger.setAttribute('aria-controls', panelId);
+  });
 
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
