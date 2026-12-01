@@ -48,7 +48,7 @@
   });
 
 
-  // Each price group wraps only its own table and note.
+  // Accessible, single-open price accordion with measured smooth height transitions.
   const priceGroups = [...document.querySelectorAll('.price-group')];
 
   priceGroups.forEach(group => {
@@ -57,6 +57,7 @@
 
     const content = document.createElement('div');
     content.className = 'price-group-content';
+    content.id = group.id ? `${group.id}-content` : `price-panel-${priceGroups.indexOf(group)+1}`;
 
     let node = trigger.nextElementSibling;
     while (node && node.parentElement === group) {
@@ -64,25 +65,22 @@
       content.append(node);
       node = next;
     }
-
     group.append(content);
-    content.style.maxHeight = '0px';
-    content.style.opacity = '0';
-    content.style.overflow = 'hidden';
+    trigger.setAttribute('aria-controls', content.id);
+    trigger.setAttribute('aria-expanded', 'false');
     content.setAttribute('aria-hidden', 'true');
+    content.style.maxHeight = '0px';
 
     const closeGroup = other => {
       const panel = other.querySelector('.price-group-content');
       const button = other.querySelector('.price-group-title');
       if (!panel || !button || button.getAttribute('aria-expanded') !== 'true') return;
-
       panel.style.maxHeight = panel.scrollHeight + 'px';
       panel.offsetHeight;
       requestAnimationFrame(() => {
         panel.style.maxHeight = '0px';
         panel.style.opacity = '0';
       });
-
       panel.setAttribute('aria-hidden', 'true');
       button.setAttribute('aria-expanded', 'false');
       other.classList.remove('is-open');
@@ -92,13 +90,11 @@
       const panel = other.querySelector('.price-group-content');
       const button = other.querySelector('.price-group-title');
       if (!panel || !button) return;
-
       panel.setAttribute('aria-hidden', 'false');
       button.setAttribute('aria-expanded', 'true');
       other.classList.add('is-open');
-      panel.style.maxHeight = panel.scrollHeight + 'px';
       panel.style.opacity = '1';
-
+      panel.style.maxHeight = panel.scrollHeight + 'px';
       const finish = event => {
         if (event.propertyName !== 'max-height' || button.getAttribute('aria-expanded') !== 'true') return;
         panel.style.maxHeight = 'none';
@@ -109,18 +105,10 @@
 
     trigger.addEventListener('click', () => {
       const shouldOpen = trigger.getAttribute('aria-expanded') !== 'true';
-
-      priceGroups.forEach(other => {
-        if (other !== group) closeGroup(other);
-      });
-
+      priceGroups.forEach(other => { if (other !== group) closeGroup(other); });
       if (shouldOpen) openGroup(group);
       else closeGroup(group);
     });
-
-    const panelId = `${group.id}-content`;
-    content.id = panelId;
-    trigger.setAttribute('aria-controls', panelId);
   });
 
   // Local FAQ assistant: preset answers only, no external messaging services.
