@@ -846,3 +846,81 @@ img{max-width:100%}
 .price-section .price-table tbody td{white-space:normal;overflow-wrap:anywhere}
 @media(max-width:760px){.price-section .price-group-title{min-height:88px!important;grid-template-columns:42px minmax(0,1fr)!important;gap:12px!important;padding:18px 0!important}.price-section .price-group-title>span:first-child{width:34px!important;height:34px!important;font-size:11px!important}.price-section .price-group-copy strong{font-size:clamp(20px,5.5vw,26px)!important;line-height:1.15!important}.price-section .price-group-copy small{font-size:12px!important;line-height:1.45!important}.price-section .price-group-content{padding:0 0 20px!important}}
 @media(prefers-reduced-motion:reduce){.price-section .price-group-title,.price-section .price-group-content{transition:none!important;animation:none!important}}
+
+
+/* ODIN DETAILING 01 typography system: one consistent Manrope family */
+:root{
+  --sans:'Manrope',Arial,sans-serif;
+  --display:'Manrope',Arial,sans-serif;
+}
+html,body,button,input,textarea,select{
+  font-family:'Manrope',Arial,sans-serif!important;
+  font-synthesis:weight;
+  text-rendering:optimizeLegibility;
+}
+body{font-feature-settings:'kern' 1,'liga' 1}
+h1,h2,h3,h4,h5,h6,
+.brand-mark,.brand-type,.hero-meta,.proof-strip strong,
+.service-body b,.service-num,.price-group-title,
+.price-group-copy strong,.price-category-number,
+.price-category-copy strong,.price-table thead th,
+.price-table tbody th,.price-table tbody td,
+.work-caption b,.approach-points b,.location-card h3,
+.contact-band b,.contact-band a:not(.button),.final-cta h2{
+  font-family:'Manrope',Arial,sans-serif!important;
+  font-synthesis:weight;
+}
+.price-section .price-group-copy strong{
+  font-size:clamp(21px,2.25vw,29px)!important;
+  font-weight:750!important;
+  line-height:1.22!important;
+  letter-spacing:-.035em!important;
+  color:#b8d0f1!important;
+  text-wrap:pretty;
+}
+.price-section .price-group-copy small{
+  font-size:13px!important;
+  font-weight:450!important;
+  line-height:1.55!important;
+  letter-spacing:0!important;
+}
+.price-section .price-table thead th{
+  font-size:10px!important;
+  font-weight:750!important;
+  line-height:1.45!important;
+  letter-spacing:.075em!important;
+}
+.price-section .price-table tbody th{
+  font-size:13px!important;
+  font-weight:550!important;
+  line-height:1.55!important;
+  letter-spacing:-.01em!important;
+}
+.price-section .price-table tbody td{
+  font-size:15px!important;
+  font-weight:750!important;
+  line-height:1.35!important;
+  letter-spacing:-.025em!important;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.price-section .price-note,
+.price-section .price-disclaimer{
+  font-size:11px!important;
+  font-weight:450!important;
+  line-height:1.7!important;
+}
+@media(max-width:760px){
+  .price-section .price-group-copy strong{
+    font-size:clamp(19px,5vw,24px)!important;
+    line-height:1.2!important;
+  }
+  .price-section .price-group-copy small{font-size:11px!important}
+  .price-section .price-table tbody th{
+    font-size:12px!important;
+    line-height:1.5!important;
+  }
+  .price-section .price-table tbody td{
+    font-size:14px!important;
+    line-height:1.35!important;
+  }
+}
