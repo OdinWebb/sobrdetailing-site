@@ -827,3 +827,22 @@ img{max-width:100%}
   .price-group-title,.price-toggle,.price-group-content{transition:none!important}
   .price-group-title:hover{padding-left:0}
 }
+
+/* Static ODIN DETAILING 01 price list — fixed horizontal title layout */
+.price-section .price-group{display:block!important;min-width:0!important;padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid rgba(255,255,255,.16)!important;overflow:visible!important}
+.price-section .price-group:first-of-type{border-top:1px solid rgba(255,255,255,.16)!important}
+.price-section .price-group-title{width:100%!important;min-width:0!important;min-height:104px!important;display:grid!important;grid-template-columns:64px minmax(0,1fr)!important;align-items:center!important;gap:20px!important;margin:0!important;padding:22px 18px 22px 0!important;border:0!important;background:transparent!important;color:#e8edf3!important;text-align:left!important;cursor:default!important;transition:none!important}
+.price-section .price-group-title:hover{padding-left:0!important;background:transparent!important}
+.price-section .price-group-title>span:first-child{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;padding:0!important;border:1px solid rgba(145,181,237,.45)!important;color:#a9c8fb!important;font:600 13px/1 var(--display)!important}
+.price-section .price-group-title>.price-group-copy{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:auto!important;min-width:0!important;max-width:none!important;height:auto!important;gap:7px!important;overflow:visible!important}
+.price-section .price-group-copy strong{display:block!important;width:auto!important;max-width:100%!important;min-width:0!important;height:auto!important;color:#a9c8fb!important;font:600 clamp(22px,2.7vw,32px)/1.12 var(--display)!important;letter-spacing:-.045em!important;white-space:normal!important;overflow-wrap:break-word!important;word-break:normal!important}
+.price-section .price-group-copy small{display:block!important;width:auto!important;max-width:620px!important;min-width:0!important;height:auto!important;color:#a6b3c1!important;font:400 13px/1.55 var(--sans)!important;white-space:normal!important;overflow-wrap:break-word!important}
+.price-section .price-group-content{display:block!important;width:100%!important;max-height:none!important;height:auto!important;min-height:0!important;padding:0 0 24px!important;margin:0!important;opacity:1!important;overflow:visible!important;visibility:visible!important;transition:none!important;animation:none!important;will-change:auto!important}
+.price-section .price-group-content[hidden],.price-section .price-group-content[aria-hidden="true"]{display:block!important;visibility:visible!important}
+.price-section .price-toggle{display:none!important}
+.price-section .price-table-wrap{width:100%;min-width:0;overflow-x:auto}
+.price-section .price-table{width:100%;min-width:0;table-layout:fixed}
+.price-section .price-table tbody th{overflow-wrap:anywhere;word-break:normal}
+.price-section .price-table tbody td{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:760px){.price-section .price-group-title{min-height:88px!important;grid-template-columns:42px minmax(0,1fr)!important;gap:12px!important;padding:18px 0!important}.price-section .price-group-title>span:first-child{width:34px!important;height:34px!important;font-size:11px!important}.price-section .price-group-copy strong{font-size:clamp(20px,5.5vw,26px)!important;line-height:1.15!important}.price-section .price-group-copy small{font-size:12px!important;line-height:1.45!important}.price-section .price-group-content{padding:0 0 20px!important}}
+@media(prefers-reduced-motion:reduce){.price-section .price-group-title,.price-section .price-group-content{transition:none!important;animation:none!important}}
