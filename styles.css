@@ -924,3 +924,74 @@ h1,h2,h3,h4,h5,h6,
     line-height:1.35!important;
   }
 }
+
+
+/* ODIN DETAILING 01 | refined typography and price-list composition */
+:root{--sans:'Onest',Arial,sans-serif;--display:'Onest',Arial,sans-serif}
+html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!important}
+.price-section .price-group{padding:0 0 34px!important;margin:0 0 30px!important;border-bottom:1px solid rgba(180,198,220,.16)!important}
+.price-section .price-group-title{
+  display:grid!important;grid-template-columns:52px minmax(0,1fr)!important;align-items:center!important;
+  gap:18px!important;min-height:0!important;margin:0 0 20px!important;padding:0!important;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+.price-section .price-group-title>span:first-child{
+  width:40px!important;height:40px!important;display:grid!important;place-items:center!important;
+  padding:0!important;border:1px solid rgba(145,181,237,.38)!important;
+  background:rgba(145,181,237,.06)!important;color:#a9c8ed!important;
+  font:600 12px/1 'Onest',sans-serif!important;letter-spacing:.04em!important;
+}
+.price-section .price-group-copy{min-width:0!important;display:grid!important;gap:6px!important}
+.price-section .price-group-copy strong{
+  display:block!important;margin:0!important;color:#edf3fb!important;
+  font:700 clamp(25px,2.5vw,34px)/1.18 'Onest',sans-serif!important;
+  letter-spacing:-.035em!important;overflow-wrap:normal!important;text-wrap:balance;
+}
+.price-section .price-group-copy small{
+  display:block!important;margin:0!important;max-width:680px!important;color:#9eafc3!important;
+  font:400 13px/1.6 'Onest',sans-serif!important;letter-spacing:0!important;
+}
+.price-section .price-group-content{padding:0!important}
+.price-section .price-table-wrap{
+  overflow:hidden!important;border:1px solid rgba(159,181,209,.19)!important;
+  background:linear-gradient(180deg,#111a25 0%,#0e151e 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
+}
+.price-section .price-table{width:100%!important;table-layout:fixed!important;border-collapse:collapse!important}
+.price-section .price-table thead th{
+  padding:15px 22px!important;background:#172332!important;color:#a9bdd5!important;
+  font:700 10px/1.4 'Onest',sans-serif!important;letter-spacing:.09em!important;
+}
+.price-section .price-table thead th:first-child{width:58%!important;text-align:left!important}
+.price-section .price-table thead th:not(:first-child){width:21%!important;text-align:right!important}
+.price-section .price-table tbody tr{border-top:1px solid rgba(159,181,209,.12)!important}
+.price-section .price-table tbody tr:hover{background:rgba(145,181,237,.045)!important}
+.price-section .price-table tbody th{
+  padding:18px 22px!important;color:#e5ebf3!important;text-align:left!important;
+  font:500 14px/1.55 'Onest',sans-serif!important;letter-spacing:-.01em!important;
+}
+.price-section .price-table tbody td{
+  padding:18px 22px!important;color:#f0f5fc!important;text-align:right!important;
+  font:700 15px/1.4 'Onest',sans-serif!important;letter-spacing:-.02em!important;
+  font-variant-numeric:tabular-nums lining-nums!important;white-space:nowrap!important;
+}
+.price-section .price-note{
+  max-width:900px!important;margin:13px 4px 0!important;color:#899bb0!important;
+  font:400 11px/1.7 'Onest',sans-serif!important;
+}
+@media(max-width:760px){
+ .price-section .price-group{padding-bottom:26px!important;margin-bottom:24px!important}
+ .price-section .price-group-title{grid-template-columns:38px minmax(0,1fr)!important;gap:12px!important;margin-bottom:16px!important}
+ .price-section .price-group-title>span:first-child{width:34px!important;height:34px!important;font-size:11px!important}
+ .price-section .price-group-copy strong{font-size:clamp(22px,6vw,28px)!important;line-height:1.2!important}
+ .price-section .price-group-copy small{font-size:12px!important;line-height:1.55!important}
+ .price-section .price-table thead{display:none!important}
+ .price-section .price-table tbody tr{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;padding:10px 0!important}
+ .price-section .price-table tbody th{grid-column:1/-1!important;padding:7px 14px 9px!important;font-size:13px!important}
+ .price-section .price-table tbody td{padding:5px 14px 7px!important;text-align:left!important;font-size:14px!important}
+ .price-section .price-table tbody td::before{display:block!important;margin-bottom:4px!important;color:#8fa9c8!important;font:600 9px/1.4 'Onest',sans-serif!important;letter-spacing:.06em!important;text-transform:uppercase!important}
+}
+@media(max-width:390px){
+ .price-section .price-table tbody th{padding-left:12px!important;padding-right:12px!important}
+ .price-section .price-table tbody td{padding-left:12px!important;padding-right:12px!important}
+}
