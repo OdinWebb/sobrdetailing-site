@@ -48,7 +48,25 @@
   });
 
 
-  // Price categories are static; all tables remain visible.
+  // Accessible price accordion: one category opens at a time.
+  const priceGroups = [...document.querySelectorAll('.price-section .price-group')];
+  priceGroups.forEach(group => {
+    const trigger = group.querySelector('.price-group-title');
+    const panel = group.querySelector('.price-group-content');
+    if (!trigger || !panel) return;
+    trigger.addEventListener('click', () => {
+      const shouldOpen = trigger.getAttribute('aria-expanded') !== 'true';
+      priceGroups.forEach(other => {
+        const otherTrigger = other.querySelector('.price-group-title');
+        const otherPanel = other.querySelector('.price-group-content');
+        if (!otherTrigger || !otherPanel) return;
+        const active = other === group && shouldOpen;
+        otherTrigger.setAttribute('aria-expanded', String(active));
+        other.classList.toggle('is-open', active);
+        otherPanel.hidden = !active;
+      });
+    });
+  });
 
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
