@@ -88,6 +88,28 @@
     });
   });
 
+  // Service rows open an on-page explanation instead of jumping to the footer.
+  const servicePanel = document.getElementById('service-detail');
+  const serviceTitle = servicePanel?.querySelector('.service-detail-title');
+  const serviceCopy = servicePanel?.querySelector('.service-detail-copy');
+  const serviceData = {
+    polish: ['Детейлинг-полировка', 'Удаление мелких царапин и следов эксплуатации, восстановление глубины цвета и блеска ЛКП. Перед работой мастер оценивает толщину и состояние покрытия и подбирает безопасную технологию.'],
+    interior: ['Химчистка и защита салона', 'Деликатная очистка обивки, ковровых покрытий и труднодоступных зон. Состав работ зависит от материалов салона и степени загрязнения; защитные средства подбираются отдельно.'],
+    engine: ['Детейлинг моторного отсека', 'Аккуратная очистка доступных поверхностей моторного отсека с учётом материалов и чувствительных элементов. Способ обработки согласуется после осмотра.'],
+    dent: ['Удаление вмятин без покраски', 'Восстановление геометрии кузовной детали без окрашивания, если форма повреждения, доступ и состояние ЛКП позволяют применить технологию PDR.'],
+    coating: ['Жидкое стекло и защитные составы', 'Подготовка поверхности и нанесение защитного состава для улучшения гидрофобных свойств и облегчения ухода. Срок службы зависит от продукта, подготовки и последующего обслуживания.']
+  };
+  document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', event => {
+    const item = serviceData[link.dataset.service];
+    if (!item || !servicePanel) return;
+    event.preventDefault();
+    serviceTitle.textContent = item[0];
+    serviceCopy.textContent = item[1];
+    servicePanel.hidden = false;
+    servicePanel.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+  }));
+  servicePanel?.querySelector('.service-detail-close')?.addEventListener('click', () => { servicePanel.hidden = true; });
+
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
   const faqPanel = document.getElementById('faqPanel');
