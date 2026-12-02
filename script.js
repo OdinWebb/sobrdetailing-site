@@ -88,27 +88,67 @@
     });
   });
 
-  // Service rows open an on-page explanation instead of jumping to the footer.
-  const servicePanel = document.getElementById('service-detail');
-  const serviceTitle = servicePanel?.querySelector('.service-detail-title');
-  const serviceCopy = servicePanel?.querySelector('.service-detail-copy');
+  // Service descriptions expand directly beneath the selected direction.
   const serviceData = {
-    polish: ['Детейлинг-полировка', 'Удаление мелких царапин и следов эксплуатации, восстановление глубины цвета и блеска ЛКП. Перед работой мастер оценивает толщину и состояние покрытия и подбирает безопасную технологию.'],
-    interior: ['Химчистка и защита салона', 'Деликатная очистка обивки, ковровых покрытий и труднодоступных зон. Состав работ зависит от материалов салона и степени загрязнения; защитные средства подбираются отдельно.'],
-    engine: ['Детейлинг моторного отсека', 'Аккуратная очистка доступных поверхностей моторного отсека с учётом материалов и чувствительных элементов. Способ обработки согласуется после осмотра.'],
-    dent: ['Удаление вмятин без покраски', 'Восстановление геометрии кузовной детали без окрашивания, если форма повреждения, доступ и состояние ЛКП позволяют применить технологию PDR.'],
-    coating: ['Жидкое стекло и защитные составы', 'Подготовка поверхности и нанесение защитного состава для улучшения гидрофобных свойств и облегчения ухода. Срок службы зависит от продукта, подготовки и последующего обслуживания.']
+    polish: {
+      title: 'Детейлинг-полировка кузова',
+      intro: 'Восстанавливаем внешний вид лакокрасочного покрытия: убираем или уменьшаем следы эксплуатации, мелкую риску и царапины, возвращаем глубину цвета и ровный блеск. Технологию подбираем после оценки состояния ЛКП — с приоритетом на минимально необходимое воздействие.',
+      steps: ['Осмотр кузова и оценка состояния ЛКП', 'Мойка и очистка поверхности от стойких загрязнений', 'Подбор паст, кругов и режима обработки', 'Полировка согласованных элементов', 'Удаление остатков состава и контроль результата'],
+      note: 'Полировка фар и локальная обработка отдельных деталей рассчитываются отдельно. Стоимость полировки кузова зависит от состояния покрытия; мойка оплачивается отдельно.'
+    },
+    interior: {
+      title: 'Детейлинг-химчистка и защита салона',
+      intro: 'Глубокая и бережная очистка салона и багажного отделения от пыли и загрязнений, которые остаются после обычной уборки. Подход и средства подбираются под материал обивки, состояние поверхностей и степень загрязнения.',
+      steps: ['Осмотр материалов и оценка загрязнений', 'Детейлинг-мойка автомобиля', 'Глубокая очистка салона и багажного отделения', 'Очистка труднодоступных зон и контроль результата', 'По согласованию — защитная обработка кожи и текстиля'],
+      note: 'Итоговая стоимость зависит от состояния и степени загрязнения салона. Детейлинг-мойка оплачивается отдельно, если это предусмотрено выбранным составом работ.'
+    },
+    engine: {
+      title: 'Детейлинг-мойка моторного отсека',
+      intro: 'Аккуратный уход за доступными поверхностями под капотом. Метод очистки подбирается с учётом конструкции автомобиля, материалов и чувствительных элементов — без обещаний универсального способа для любой модели.',
+      steps: ['Предварительный осмотр моторного отсека', 'Определение допустимого способа очистки', 'Деликатная обработка согласованных поверхностей', 'Очистка и финишный осмотр'],
+      note: 'Возможность и объём работ определяются после осмотра конкретного автомобиля.'
+    },
+    dent: {
+      title: 'Удаление вмятин без покраски',
+      intro: 'Восстановление формы кузовной детали без традиционного окрашивания. Метод позволяет сохранить заводское лакокрасочное покрытие, если геометрия повреждения, доступ к обратной стороне детали и состояние ЛКП подходят для технологии.',
+      steps: ['Осмотр повреждения и состояния покрытия', 'Оценка доступа и возможности ремонта без окраски', 'Согласование объёма и сроков', 'Восстановление формы детали', 'Проверка поверхности при контрольном освещении'],
+      note: 'Не каждую вмятину можно устранить без окрашивания. Решение принимается после очного осмотра.'
+    },
+    coating: {
+      title: 'Керамика, жидкое стекло и защитные составы',
+      intro: 'Защитные составы помогают поддерживать внешний вид кузова, усиливают блеск и гидрофобные свойства, упрощают регулярный уход. В SOBRDETAILING представлены керамические системы, жидкое стекло и покрытия для отдельных поверхностей.',
+      steps: ['Консультация и подбор системы защиты', 'Подготовка и очистка поверхности', 'Нанесение состава по регламенту производителя', 'Выдержка и контроль качества покрытия', 'Рекомендации по дальнейшему уходу'],
+      note: 'Количество слоёв, подготовка и срок службы зависят от выбранного продукта и состояния автомобиля. Антигравийная PPF-плёнка подбирается отдельно для зон риска или полного кузова.'
+    }
   };
+  let openServiceRow = null;
   document.querySelectorAll('[data-service]').forEach(link => link.addEventListener('click', event => {
-    const item = serviceData[link.dataset.service];
-    if (!item || !servicePanel) return;
     event.preventDefault();
-    serviceTitle.textContent = item[0];
-    serviceCopy.textContent = item[1];
-    servicePanel.hidden = false;
-    servicePanel.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center'});
+    const item = serviceData[link.dataset.service];
+    if (!item) return;
+    const existing = link.nextElementSibling;
+    if (openServiceRow === link && existing?.classList.contains('service-expanded')) {
+      existing.remove();
+      link.setAttribute('aria-expanded', 'false');
+      openServiceRow = null;
+      return;
+    }
+    document.querySelectorAll('.service-expanded').forEach(panel => panel.remove());
+    document.querySelectorAll('[data-service]').forEach(row => row.setAttribute('aria-expanded', 'false'));
+    const panel = document.createElement('article');
+    panel.className = 'service-expanded';
+    panel.innerHTML = `
+      <div class="service-expanded-top"><span>ПОДРОБНО ОБ УСЛУГЕ</span><span>${link.querySelector('.service-num')?.textContent || ''} / SOBRDETAILING</span></div>
+      <h3>${item.title}</h3>
+      <p class="service-expanded-intro">${item.intro}</p>
+      <div class="service-expanded-columns">
+        <div><h4>Как проходит работа</h4><ol>${item.steps.map(step => '<li>' + step + '</li>').join('')}</ol></div>
+        <aside><span>ВАЖНО ЗНАТЬ</span><p>${item.note}</p><a href="#contact" class="service-expanded-cta">Обсудить услугу <b>↗</b></a></aside>
+      </div>`;
+    link.insertAdjacentElement('afterend', panel);
+    link.setAttribute('aria-expanded', 'true');
+    openServiceRow = link;
   }));
-  servicePanel?.querySelector('.service-detail-close')?.addEventListener('click', () => { servicePanel.hidden = true; });
 
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
