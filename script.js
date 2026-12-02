@@ -207,6 +207,76 @@
   }));
 
 
+
+  // Compact archive of every unique review entry from the former official site.
+  const archivedReviewData = [
+    ["Надежда","Jaguar E-Pace","Керамика, защитная плёнка и тщательная полировка."],
+    ["Наталия","Opel Mokka","Честная консультация без навязывания лишних услуг."],
+    ["Дмитрий","Lexus RX 300","Защита кузова и выраженный гидрофобный эффект."],
+    ["Андрей","Jaguar E-Pace · VW Touareg","Комплексная защита и уход за двумя автомобилями."],
+    ["Елизавета","Range Rover Sport","Керамика и защитная плёнка для нового автомобиля."],
+    ["Денис","Toyota Camry","Быстрая и качественная защита автомобиля."],
+    ["Анатолий","Land Cruiser 200","Тщательная подготовка элементов перед полировкой."],
+    ["Татьяна","Audi","Машина снова сияет после выполненной работы."],
+    ["Константин","Lexus","Полировка и защита всего кузова."],
+    ["Алексей","Range Rover Vogue","Восстановление внешнего вида и внимательный сервис."],
+    ["Григорий Николаевич","—","Детальная полировка с вниманием к мелочам."],
+    ["Михаил","—","Положительный опыт химчистки потолка."],
+    ["Николай Фёдорович","—","Тёплое отношение и отличная работа мастеров."],
+    ["Марина","—","Высокая оценка качества и сервиса."],
+    ["Slava","Toyota Crown","Полировка и керамика вернули кузову блеск."],
+    ["Антон","—","Покрытие жидким стеклом выполнено в срок."],
+    ["Екатерина","—","Профессиональная работа и индивидуальный подход."],
+    ["Юлия","Toyota Camry","Полировка и уход за салоном превзошли ожидания."],
+    ["Андрей","—","Доволен качеством выполненной работы."],
+    ["Камилла","—","Быстрая работа и приятный результат."],
+    ["Евгений","—","Отметил качество, профессионализм и разумную цену."],
+    ["Михаил","Nissan Skyline","После полировки автомобиль выглядит отлично."],
+    ["Андрей","—","Благодарность сотруднику за помощь на дороге."],
+    ["Сергей","—","Остался доволен и планирует вернуться."],
+    ["Анастасия","—","Полировка и жидкое стекло выполнены качественно."],
+    ["Роман","Mitsubishi Pajero","Высоко оценил полировку чёрного кузова."],
+    ["Александр Викторович","—","Качественно, доступно, готов рекомендовать."],
+    ["Алексей Т.","Toyota Spacio 2003","Быстрая работа и хороший результат."],
+    ["Григорий","—","Доверие к специалистам и качественным материалам."],
+    ["Юлия","—","Выбрала студию по рекомендациям и результатам."],
+    ["Александр","—","Предпродажная полировка помогла подготовить автомобиль."],
+    ["V.I.P","Infiniti QX70","Результат превзошёл ожидания владельца Infiniti."],
+    ["Марианна","BMW","Подготовка автомобиля после поездки на Байкал."],
+    ["Иван","Opel Zafira","Полировка кузова выполнена качественно и быстро."],
+    ["Кирилл Петрович","—","Остался доволен покрытием жидким стеклом."],
+    ["Marina","—","Отметила сервис, внимание и персональный подход."]
+  ];
+  const archivedReviews = document.getElementById('archivedReviews');
+  if (archivedReviews) {
+    archivedReviewData.forEach(([name, vehicle, summary], index) => {
+      const item = document.createElement('article');
+      item.className = 'review-archive-item';
+      const number = document.createElement('span');
+      number.className = 'review-archive-index';
+      number.textContent = String(index + 1).padStart(2, '0');
+      const body = document.createElement('div');
+      body.className = 'review-archive-body';
+      const author = document.createElement('strong');
+      author.textContent = name;
+      const car = document.createElement('small');
+      car.textContent = vehicle;
+      const note = document.createElement('p');
+      note.textContent = summary;
+      body.append(author, car, note);
+      item.append(number, body);
+      archivedReviews.append(item);
+    });
+  }
+
+  // The compact CTA opens the review form rather than leaving it collapsed.
+  document.querySelectorAll('a[href="#reviewFormDisclosure"]').forEach(link => {
+    link.addEventListener('click', () => {
+      const disclosure = document.getElementById('reviewFormDisclosure');
+      if (disclosure) disclosure.open = true;
+    });
+  });
+
   // Customer reviews: submissions are stored server-side and published after moderation.
   const reviewForm = document.getElementById('reviewForm');
   const reviewStatus = document.getElementById('reviewFormStatus');
@@ -217,9 +287,11 @@
   });
 
   const communityReviews = document.getElementById('communityReviews');
+  const communityReviewArea = document.getElementById('communityReviewArea');
   const renderCommunityReviews = reviews => {
     if (!communityReviews) return;
     communityReviews.replaceChildren();
+    if (communityReviewArea) communityReviewArea.hidden = reviews.length === 0;
     reviews.forEach(review => {
       const card = document.createElement('article');
       card.className = 'community-review';
