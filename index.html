@@ -305,6 +305,34 @@
           <div class="testimonial-meta"><strong>Марианна</strong><span>BMW</span></div>
         </article>
       </div>
+      <div class="review-submit-panel reveal">
+        <div class="review-submit-copy">
+          <p class="eyebrow"><i></i> ВАШ ОПЫТ ВАЖЕН</p>
+          <h3>Поделитесь<br><em>впечатлением.</em></h3>
+          <p>Расскажите, как прошла работа с автомобилем. Отзыв появится в этом разделе после проверки командой студии.</p>
+        </div>
+        <form class="review-form" id="reviewForm">
+          <div class="review-form-grid">
+            <label class="review-field"><span>Ваше имя *</span><input name="name" type="text" minlength="2" maxlength="50" autocomplete="name" placeholder="Например, Алексей" required></label>
+            <label class="review-field"><span>Автомобиль <small>необязательно</small></span><input name="vehicle" type="text" maxlength="60" placeholder="Например, BMW X5"></label>
+          </div>
+          <fieldset class="review-rating">
+            <legend>Ваша оценка *</legend>
+            <div class="review-stars" role="radiogroup" aria-label="Оценка от 1 до 5">
+              <label><input type="radio" name="rating" value="5" checked><span aria-hidden="true">★</span><small>5</small></label>
+              <label><input type="radio" name="rating" value="4"><span aria-hidden="true">★</span><small>4</small></label>
+              <label><input type="radio" name="rating" value="3"><span aria-hidden="true">★</span><small>3</small></label>
+              <label><input type="radio" name="rating" value="2"><span aria-hidden="true">★</span><small>2</small></label>
+              <label><input type="radio" name="rating" value="1"><span aria-hidden="true">★</span><small>1</small></label>
+            </div>
+          </fieldset>
+          <label class="review-field"><span>Ваш отзыв *</span><textarea name="message" rows="4" minlength="15" maxlength="1200" placeholder="Расскажите о результате, качестве работы и впечатлениях…" required></textarea><small class="review-counter" id="reviewCounter">0 / 1200</small></label>
+          <label class="review-honey" aria-hidden="true">Не заполняйте это поле<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <label class="review-consent"><input type="checkbox" name="consent" required><span>Согласен(на) на публикацию моего имени, оценки и текста отзыва после проверки.</span></label>
+          <div class="review-form-bottom"><button class="button button-primary" type="submit">Отправить отзыв <span>↗</span></button><p class="review-form-status" id="reviewFormStatus" role="status" aria-live="polite"></p></div>
+        </form>
+      </div>
+      <div class="community-reviews" id="communityReviews" aria-live="polite"></div>
       <p class="testimonial-source">Короткие фрагменты опубликованных отзывов. <a href="https://sobrdetailing.ru/review" target="_blank" rel="noopener noreferrer">Архив отзывов SOBRDETAILING ↗</a> · <a href="https://2gis.ru/irkutsk/firm/70000001030454537" target="_blank" rel="noopener noreferrer">Профиль и отзывы в 2ГИС ↗</a></p>
     </section>
 
