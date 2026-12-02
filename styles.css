@@ -1542,3 +1542,6 @@ html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!impo
 
 /* Nine-image portfolio: true 3 × 3 alignment on desktop. */
 @media(min-width:761px){.work-grid-nine .work-large{grid-column:auto}}
+
+/* Service links keep a safe in-section fallback if scripts are unavailable. */
+.service-row[aria-expanded="true"]{border-left:2px solid var(--blue2);padding-left:12px}
