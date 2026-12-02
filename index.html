@@ -11,9 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preview.css">
-  <script type="importmap">
-    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js"}}
-  </script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 
 </head>
 <body>
@@ -35,7 +33,20 @@
   </header>
 
   <main><section class="motion-hero" id="motionHero">
-  <div class="motion-scene"><div class="scene-grid" aria-hidden="true"></div><div class="scene-orbit orbit-a" aria-hidden="true"></div><div class="scene-orbit orbit-b" aria-hidden="true"></div><div class="scene-car" id="car3d" role="img" aria-label="Объёмная трёхмерная модель автомобиля"><canvas id="car3dCanvas"></canvas><span class="car-specular"></span><span class="car-floor-reflection"></span><span class="car-glint glint-one"></span><span class="car-glint glint-two"></span></div><div class="scene-floor" aria-hidden="true"></div></div>
+  <div class="motion-scene"><div class="scene-grid" aria-hidden="true"></div><div class="scene-orbit orbit-a" aria-hidden="true"></div><div class="scene-orbit orbit-b" aria-hidden="true"></div><div class="scene-car" id="car3d" role="img" aria-label="Объёмная трёхмерная модель спортивного автомобиля">
+      <model-viewer id="car3dModel"
+        src="https://49143e3f.da-detailing.pages.dev/assets/sport-sedan.glb"
+        alt="Трёхмерная модель спортивного автомобиля в студийном свете"
+        loading="eager" reveal="auto" environment-image="neutral" exposure="1.25"
+        shadow-intensity="1.1" shadow-softness="0.9" tone-mapping="aces"
+        camera-orbit="32deg 72deg 7.5m" camera-target="0m 0.8m 0m"
+        field-of-view="30deg" min-camera-orbit="auto 62deg 6m"
+        max-camera-orbit="auto 82deg 9m" interaction-prompt="none"
+        style="width:100%;height:100%;background:transparent;--poster-color:transparent">
+      </model-viewer>
+      <span class="car-specular"></span><span class="car-floor-reflection"></span>
+      <span class="car-glint glint-one"></span><span class="car-glint glint-two"></span>
+    </div><div class="scene-floor" aria-hidden="true"></div></div>
   <div class="motion-copy"><p class="motion-eyebrow"><span></span> SOBRDETAILING · ИРКУТСК</p><h1>СОХРАНЯЕМ<br>БЕЗУПРЕЧНЫЙ<br><em>ВИД АВТОМОБИЛЯ.</em></h1><p>Полировка, защита кузова и уход за салоном. Подберём решение под состояние автомобиля и ваши задачи.</p><div class="motion-actions"><a class="motion-button" href="#booking">Выбрать услугу <b>↗</b></a><a class="motion-link" href="#services">Изучить направления ↓</a></div><div class="motion-caption">SOBRDETAILING · CARE · PROTECTION <span>ИРКУТСК / 01</span></div></div>
   <div class="motion-side-note">PRECISION<br>IN EVERY DETAIL</div>
 </section>
@@ -295,6 +306,6 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button><img id="lightboxImage" alt="Фотография из портфолио SOBRDETAILING"></div>
   <a class="mobile-contact" href="#booking" >Записаться <span>↗</span></a>
-  <script src="script.js"></script><script src="preview.js"></script><script type="module">import("./car3d.js").catch(error => { const host = document.getElementById("car3d"); if (host) { host.dataset.modelLoaded = "false"; host.dataset.modelError = String(error?.message || error); } console.error("SOBRDETAILING 3D module import failed:", error); });</script>
+  <script src="script.js"></script><script src="preview.js"></script><script src="car3d.js"></script>
 </body>
 </html>
