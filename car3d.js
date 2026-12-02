@@ -6,6 +6,7 @@ const host = document.getElementById('car3d');
 const canvas = document.getElementById('car3dCanvas');
 
 if (host && canvas) {
+  host.dataset.modelLoaded = 'false';
   let renderer;
   let animationFrame = 0;
   let resizeObserver;
