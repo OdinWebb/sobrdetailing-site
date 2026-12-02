@@ -1502,3 +1502,40 @@ html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!impo
 .compare-frame:focus-within{outline:2px solid #a8cdf5;outline-offset:4px;}
 @media(max-width:760px){.work-grid-nine{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,210px);gap:10px}.work-grid-nine .work-large{grid-column:1/-1}.before-after{grid-template-columns:1fr;gap:24px;padding-bottom:90px}.compare-frame{aspect-ratio:4/3}}
 @media(max-width:390px){.work-grid-nine{grid-template-rows:repeat(5,175px)}}
+
+
+/* Full-bleed cinematic hero — video is the primary first-screen experience. */
+.hero{display:block;min-height:min(850px,calc(100svh - 78px));padding:clamp(58px,8vh,104px) 0 76px;isolation:isolate}
+.hero-visual{position:absolute;z-index:-1;inset:0;min-width:0}
+.hero-photo-frame{width:100%;height:100%;min-height:560px;border:1px solid rgba(220,232,248,.12);background:#080d14}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;filter:brightness(.62) saturate(.78) contrast(1.08)}
+.hero-photo-frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,9,15,.94) 0%,rgba(5,9,15,.74) 34%,rgba(5,9,15,.18) 72%,rgba(5,9,15,.16) 100%),linear-gradient(0deg,rgba(5,9,15,.72),transparent 42%,rgba(5,9,15,.18))}
+.hero-copy{width:min(660px,62%);min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:26px 0 66px}
+.hero-copy .eyebrow{color:#c1d4ed}
+.hero h1{font-size:clamp(68px,8.5vw,116px);text-shadow:0 6px 38px rgba(0,0,0,.24)}
+.hero-lead{color:#d2dbe6;max-width:520px}
+.hero-meta{bottom:0;max-width:620px;color:#aab8ca}
+.hero-side-note{right:-24px;z-index:2;color:#c1ccda}
+.hero-index{right:25px;top:25px;z-index:2}
+.hero-photo-label{left:auto;right:28px;bottom:28px;z-index:2;text-align:right;align-items:flex-end}
+.hero-photo-label span{color:#c1ccda}
+.hero-bottomline{z-index:2;right:25px;bottom:25px}
+.hero-video-toggle{position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 18px;border:1px solid rgba(255,255,255,.7);background:rgba(6,11,18,.72);color:#fff;font:700 10px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(12px)}
+.hero-video-toggle[hidden]{display:none}
+.hero-video-toggle span{font-size:14px;color:#a9c8f3}
+.hero-video-toggle:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@media(max-width:760px){
+ .hero{min-height:min(820px,calc(100svh - 72px));padding:48px 0 66px}
+ .hero-visual{inset:0}
+ .hero-photo-frame{min-height:620px}
+ .hero-photo-frame::after{background:linear-gradient(90deg,rgba(5,9,15,.78),rgba(5,9,15,.28)),linear-gradient(0deg,rgba(5,9,15,.78),transparent 68%)}
+ .hero-copy{width:100%;min-height:620px;padding:20px 0 55px}
+ .hero h1{font-size:clamp(60px,14vw,88px)}
+ .hero-lead{max-width:440px;font-size:14px}
+ .hero-photo-label{right:18px;bottom:20px}
+ .hero-photo-label b{font-size:20px}
+ .hero-index{right:15px;top:15px}
+ .hero-side-note{right:-12px;font-size:7px}
+ .hero-bottomline{right:15px;bottom:14px}
+}
+@media(prefers-reduced-motion:reduce){.hero-video{transform:none;animation:none}}
