@@ -1688,3 +1688,46 @@ html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!impo
 .community-review-meta strong{color:#eaf1fa}
 @media(max-width:850px){.review-submit-panel{grid-template-columns:1fr;gap:24px}.community-reviews{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.review-submit-panel{margin-top:34px;padding:22px 18px}.review-form-grid{grid-template-columns:1fr}.community-reviews{grid-template-columns:1fr}.review-form-bottom{align-items:flex-start;flex-direction:column;gap:10px}}
+
+
+/* Compact archive: keep the full review collection available without stretching the page */
+.reviews-intro{max-width:470px;margin:14px 0 0;color:#9eafc3;font-size:12px;line-height:1.7}
+.review-overview{display:flex;align-items:center;gap:14px;margin:28px 0 12px;padding:17px 20px;border:1px solid rgba(192,211,235,.16);background:rgba(14,21,31,.7)}
+.review-overview-number{font:500 32px/1 var(--display);color:#b9d4f4;letter-spacing:-.05em}
+.review-overview-copy{display:grid;gap:3px}
+.review-overview-copy strong{color:#eaf1fa;font-size:12px;font-weight:600}
+.review-overview-copy small{color:#8294aa;font-size:10px}
+.review-overview-link{margin-left:auto;color:#d9e8f9;font-size:11px;text-decoration:none}
+.review-overview-link span{margin-left:7px;color:#a9c9f1}
+.review-archive,.review-form-disclosure{margin:10px 0;border:1px solid rgba(192,211,235,.16);background:rgba(14,21,31,.62)}
+.review-archive>summary,.review-form-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;color:#edf3fb;font-size:12px;font-weight:650;cursor:pointer;list-style:none}
+.review-archive>summary::-webkit-details-marker,.review-form-disclosure>summary::-webkit-details-marker{display:none}
+.review-archive>summary:after,.review-form-disclosure>summary:after{content:"＋";margin-left:12px;color:#a9c9f1;font-size:17px;font-weight:400}
+.review-archive[open]>summary:after,.review-form-disclosure[open]>summary:after{content:"−"}
+.review-archive-count{margin-left:auto;color:#8fa4bc;font-size:10px;font-weight:400}
+.review-archive-count b{display:none}
+.review-archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px;padding:0 20px 12px}
+.review-archive-item{display:flex;gap:12px;min-width:0;padding:14px 0;border-top:1px solid rgba(192,211,235,.1)}
+.review-archive-index{padding-top:2px;color:#7890ad;font:11px var(--display);font-variant-numeric:tabular-nums}
+.review-archive-body{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;min-width:0}
+.review-archive-body strong{color:#e7eff9;font-size:11px;font-weight:650}
+.review-archive-body small{color:#8396ad;font-size:9px;text-align:right}
+.review-archive-body p{grid-column:1/-1;margin:3px 0 0;color:#aebdd0;font-size:10px;line-height:1.55;overflow-wrap:anywhere}
+.review-archive-source{margin:0;padding:12px 20px 17px;border-top:1px solid rgba(192,211,235,.1);color:#8598ae;font-size:10px}
+.review-archive-source a,.testimonial-source a{color:#c3d8f1;text-decoration:none}
+.review-archive-source a:hover,.testimonial-source a:hover{text-decoration:underline}
+.review-form-shell{display:grid;grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr);gap:28px;padding:8px 20px 22px}
+.review-form-shell .review-submit-copy h3{margin:0;color:#f1f5fb;font:600 clamp(25px,3vw,36px)/1.08 var(--display);letter-spacing:-.045em}
+.review-form-shell .review-submit-copy>p:last-child{max-width:260px;margin-top:12px;color:#9eafc3;font-size:11px;line-height:1.7}
+.review-form-shell .review-form{gap:13px}
+.community-review-area{margin-top:24px}
+.community-review-area>.eyebrow{margin-bottom:10px}
+.community-reviews{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.community-review{padding:16px}
+.community-review blockquote{margin:10px 0 14px;font-size:11px}
+.community-review-meta{font-size:9px}
+.testimonial-source{margin-top:18px;color:#879ab0;font-size:10px}
+.final-cta-inner .button{cursor:pointer}
+.final-cta-inner .button:focus-visible,.review-archive>summary:focus-visible,.review-form-disclosure>summary:focus-visible{outline:2px solid #a9c9f1;outline-offset:4px}
+@media(max-width:760px){.review-archive-grid{grid-template-columns:1fr}.review-form-shell{grid-template-columns:1fr;gap:14px}.review-form-shell .review-submit-copy>p:last-child{max-width:unset}.community-reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.review-overview{padding:14px}.review-archive>summary,.review-form-disclosure>summary{padding:15px}.review-archive-grid{padding:0 15px 10px}.review-form-shell{padding:5px 15px 18px}.community-reviews{grid-template-columns:1fr}.review-overview-link{font-size:10px}}
