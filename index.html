@@ -31,7 +31,7 @@
   </header>
 
   <main><section class="motion-hero" id="motionHero">
-  <div class="motion-scene" aria-hidden="true"><div class="scene-grid"></div><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="scene-car"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90" alt="" loading="eager" fetchpriority="high"><span class="car-specular"></span><span class="car-floor-reflection"></span></div><div class="scene-floor"></div></div>
+  <div class="motion-scene" aria-hidden="true"><div class="scene-grid"></div><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="scene-car" id="car3d" role="img" aria-label="Объёмная трёхмерная модель автомобиля"><canvas id="car3dCanvas"></canvas><span class="car-specular"></span><span class="car-floor-reflection"></span><span class="car-glint glint-one"></span><span class="car-glint glint-two"></span></div><div class="scene-floor"></div></div>
   <div class="motion-copy"><p class="motion-eyebrow"><span></span> SOBRDETAILING · ИРКУТСК</p><h1>СОХРАНЯЕМ<br>БЕЗУПРЕЧНЫЙ<br><em>ВИД АВТОМОБИЛЯ.</em></h1><p>Полировка, защита кузова и уход за салоном. Подберём решение под состояние автомобиля и ваши задачи.</p><div class="motion-actions"><a class="motion-button" href="#booking">Выбрать услугу <b>↗</b></a><a class="motion-link" href="#services">Изучить направления ↓</a></div><div class="motion-caption">CARE · DETAIL · PROTECTION <span>01 / IRKUTSK</span></div></div>
   <div class="motion-side-note">PRECISION<br>IN EVERY DETAIL</div>
 </section>
@@ -83,18 +83,19 @@
           <div class="service-feature-content"><span class="service-num">01 / ЗАЩИТА КУЗОВА</span><h3>Плёнка<br>и защитные покрытия</h3><p>LLumar · SPECTROLL PPF · ZEN · Ceramic Pro · GYEON</p><a href="#contact"  aria-label="Обсудить защиту кузова">Обсудить услугу <b>↗</b></a></div>
         </article>
         <div class="service-list">
-          <a class="service-row reveal" href="#contact" ><span class="service-num">02</span><span class="service-body"><b>Детейлинг-полировка</b><small>Восстановительная и финишная полировка кузова</small></span><span class="service-arrow">↗</span></a>
-          <a class="service-row reveal" href="#contact" ><span class="service-num">03</span><span class="service-body"><b>Химчистка и защита салона</b><small>Деликатная очистка и уход за материалами салона</small></span><span class="service-arrow">↗</span></a>
-          <a class="service-row reveal" href="#contact" ><span class="service-num">04</span><span class="service-body"><b>Детейлинг моторного отсека</b><small>Деликатная очистка и уход</small></span><span class="service-arrow">↗</span></a>
-          <a class="service-row reveal" href="#contact" ><span class="service-num">05</span><span class="service-body"><b>Удаление вмятин без покраски</b><small>Удаление вмятин без окрашивания, если позволяет повреждение</small></span><span class="service-arrow">↗</span></a>
-          <a class="service-row reveal" href="#contact" ><span class="service-num">06</span><span class="service-body"><b>Жидкое стекло и защитные составы</b><small>Защитные составы для кузова и отдельных поверхностей</small></span><span class="service-arrow">↗</span></a>
+          <a class="service-row reveal" href="#serviceDetails" data-service="polish"><span class="service-num">02</span><span class="service-body"><b>Детейлинг-полировка</b><small>Восстановительная и финишная полировка кузова</small></span><span class="service-arrow">↗</span></a>
+          <a class="service-row reveal" href="#serviceDetails" data-service="interior"><span class="service-num">03</span><span class="service-body"><b>Химчистка и защита салона</b><small>Деликатная очистка и уход за материалами салона</small></span><span class="service-arrow">↗</span></a>
+          <a class="service-row reveal" href="#serviceDetails" data-service="engine"><span class="service-num">04</span><span class="service-body"><b>Детейлинг моторного отсека</b><small>Деликатная очистка и уход</small></span><span class="service-arrow">↗</span></a>
+          <a class="service-row reveal" href="#serviceDetails" data-service="dent"><span class="service-num">05</span><span class="service-body"><b>Удаление вмятин без покраски</b><small>Удаление вмятин без окрашивания, если позволяет повреждение</small></span><span class="service-arrow">↗</span></a>
+          <a class="service-row reveal" href="#serviceDetails" data-service="coating"><span class="service-num">06</span><span class="service-body"><b>Жидкое стекло и защитные составы</b><small>Защитные составы для кузова и отдельных поверхностей</small></span><span class="service-arrow">↗</span></a>
           <div class="service-footnote">Точный состав работ и стоимость согласуем после осмотра автомобиля.</div>
         </div>
       </div>
     </section>
 
 
-    <section class="price-section section-wrap" id="prices">
+    <section class="service-detail-panel" id="serviceDetails" hidden aria-live="polite"><button class="service-detail-close" type="button" aria-label="Закрыть описание">×</button><p class="eyebrow"><i></i> ПОДРОБНО ОБ УСЛУГЕ</p><div class="service-detail-content"><span class="service-detail-kicker" id="serviceDetailKicker"></span><h3 id="serviceDetailTitle"></h3><p id="serviceDetailLead"></p><h4>Что входит в работу</h4><ul id="serviceDetailList"></ul><p class="service-detail-note" id="serviceDetailNote"></p><a class="button button-primary" href="#booking" id="serviceDetailBooking">Выбрать услугу <span>↗</span></a></div></section>
+<section class="price-section section-wrap" id="prices">
       <div class="price-heading reveal">
         <div>
           <p class="eyebrow"><i></i> ПРАЙС ODIN DETAILING 01 · ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ</p>
@@ -307,6 +308,6 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button><img id="lightboxImage" alt="Фотография из портфолио ODIN DETAILING 01"></div>
   <a class="mobile-contact" href="#contact" >Посмотреть проект <span>↗</span></a>
-  <script src="script.js"></script><script src="preview.js"></script>
+  <script src="script.js"></script><script src="preview.js"></script><script type="module" src="car3d.js"></script>
 </body>
 </html>
