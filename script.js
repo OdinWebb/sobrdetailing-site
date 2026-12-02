@@ -206,6 +206,93 @@
     openServiceRow = link;
   }));
 
+
+  // Customer reviews: submissions are stored server-side and published after moderation.
+  const reviewForm = document.getElementById('reviewForm');
+  const reviewStatus = document.getElementById('reviewFormStatus');
+  const reviewMessage = reviewForm?.elements.namedItem('message');
+  const reviewCounter = document.getElementById('reviewCounter');
+  reviewMessage?.addEventListener('input', () => {
+    if (reviewCounter) reviewCounter.textContent = reviewMessage.value.length + ' / 1200';
+  });
+
+  const communityReviews = document.getElementById('communityReviews');
+  const renderCommunityReviews = reviews => {
+    if (!communityReviews) return;
+    communityReviews.replaceChildren();
+    reviews.forEach(review => {
+      const card = document.createElement('article');
+      card.className = 'community-review';
+      const stars = document.createElement('div');
+      stars.className = 'community-review-stars';
+      stars.setAttribute('aria-label', 'Оценка: ' + review.rating + ' из 5');
+      stars.textContent = '★'.repeat(Number(review.rating)) + '☆'.repeat(5 - Number(review.rating));
+      const quote = document.createElement('blockquote');
+      quote.textContent = review.message;
+      const meta = document.createElement('div');
+      meta.className = 'community-review-meta';
+      const author = document.createElement('strong');
+      author.textContent = review.name;
+      const details = document.createElement('span');
+      const date = review.created_at ? new Date(review.created_at.replace(' ', 'T') + 'Z') : null;
+      details.textContent = [review.vehicle, date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString('ru-RU') : ''].filter(Boolean).join(' · ');
+      meta.append(author, details);
+      card.append(stars, quote, meta);
+      communityReviews.append(card);
+    });
+  };
+
+  const loadCommunityReviews = async () => {
+    if (!communityReviews) return;
+    try {
+      const response = await fetch('/api/reviews?limit=12', { headers: { Accept: 'application/json' }, cache: 'no-store' });
+      if (!response.ok) return;
+      const data = await response.json();
+      renderCommunityReviews(Array.isArray(data.reviews) ? data.reviews : []);
+    } catch (error) {
+      // The original published review archive remains visible if the API is unavailable.
+    }
+  };
+  loadCommunityReviews();
+
+  reviewForm?.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!reviewForm.reportValidity()) return;
+    const submit = reviewForm.querySelector('button[type="submit"]');
+    const formData = new FormData(reviewForm);
+    const payload = {
+      name: formData.get('name'),
+      vehicle: formData.get('vehicle'),
+      rating: Number(formData.get('rating')),
+      message: formData.get('message'),
+      website: formData.get('website')
+    };
+    if (reviewStatus) {
+      reviewStatus.classList.remove('is-error');
+      reviewStatus.textContent = 'Отправляем отзыв…';
+    }
+    if (submit) submit.disabled = true;
+    try {
+      const response = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || 'Не удалось отправить отзыв. Попробуйте ещё раз.');
+      reviewForm.reset();
+      if (reviewCounter) reviewCounter.textContent = '0 / 1200';
+      if (reviewStatus) reviewStatus.textContent = data.message || 'Спасибо! Отзыв отправлен на проверку.';
+    } catch (error) {
+      if (reviewStatus) {
+        reviewStatus.textContent = error.message || 'Ошибка соединения. Попробуйте позже.';
+        reviewStatus.classList.add('is-error');
+      }
+    } finally {
+      if (submit) submit.disabled = false;
+    }
+  });
+
   // Local FAQ assistant: preset answers only, no external messaging services.
   const faqLauncher = document.getElementById('faqLauncher');
   const faqPanel = document.getElementById('faqPanel');
