@@ -1548,3 +1548,16 @@ html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!impo
 
 .gallery-note a,.testimonial-source a{color:var(--blue2);text-decoration:none;border-bottom:1px solid rgba(151,187,230,.38);padding-bottom:2px}
 .gallery-note a:hover,.testimonial-source a:hover{color:#fff;border-color:#fff}
+
+
+/* Visibility and resilient fallbacks for the full-screen hero. */
+.hero{position:relative;isolation:isolate}
+.hero-visual{z-index:0!important;pointer-events:none}
+.hero-copy,.hero-side-note,.hero-bottomline{position:relative;z-index:2}
+.hero-visual{position:absolute!important}
+.hero-photo-frame{position:relative;background-color:#080d14;background-image:linear-gradient(110deg,rgba(5,9,15,.55),rgba(5,9,15,.12)),url("https://sobrdetailing.ru/images/uploads/a9588d4e52f335a4a6f2caa0b8d8871c.jpg");background-size:cover;background-position:center}
+.hero-video{z-index:0}
+.hero-photo-frame::after{z-index:1}
+.hero-video.is-unavailable{opacity:0}
+.hero-video-toggle{pointer-events:auto}
+@media(max-width:760px){.hero-visual{z-index:0!important}.hero-copy{position:relative;z-index:2}}
