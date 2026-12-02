@@ -11,7 +11,7 @@ if (host && canvas) {
   let disposed = false;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mobile = window.matchMedia('(max-width: 700px)').matches;
-  const MODEL_URL = 'https://raw.githubusercontent.com/OdinWebb/da-detailing/main/assets/sport-sedan.glb';
+  const MODEL_URL = 'https://49143e3f.da-detailing.pages.dev/assets/sport-sedan.glb';
 
   try {
     renderer = new THREE.WebGLRenderer({
