@@ -15,6 +15,26 @@
     }));
   }
 
+  // Keep the hero footage lightweight and respect reduced-motion preferences.
+  const heroVideo = document.querySelector('.hero-video');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (heroVideo) {
+    const syncHeroVideo = () => {
+      if (reduceMotion.matches || document.hidden) {
+        heroVideo.pause();
+      } else {
+        const playAttempt = heroVideo.play();
+        if (playAttempt && typeof playAttempt.catch === 'function') {
+          playAttempt.catch(() => heroVideo.classList.add('is-unavailable'));
+        }
+      }
+    };
+    reduceMotion.addEventListener?.('change', syncHeroVideo);
+    document.addEventListener('visibilitychange', syncHeroVideo);
+    heroVideo.addEventListener('error', () => heroVideo.classList.add('is-unavailable'), { once: true });
+    syncHeroVideo();
+  }
+
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const observer = new IntersectionObserver(entries => {
@@ -76,9 +96,10 @@
   const faqAnswers = {
     services: 'В макете представлены детейлинг-полировка, антигравийная плёнка, керамические и другие защитные покрытия, химчистка и защита салона, уход за моторным отсеком и удаление вмятин без покраски.',
     price: 'Откройте раздел «Цены» и выберите категорию. В прайсе показаны цены для седана и джипа. Итоговую стоимость студия уточняет после осмотра автомобиля. Актуальность сумм перед публикацией нужно подтвердить у владельца.',
-    locations: 'Здесь может быть ваш адрес. Адресный блок заполняется после передачи сайта владельцу.',
-    booking: 'Здесь могут быть ваши контакты и кнопка записи. В демонстрационной версии заявки не отправляются.',
-    hours: 'Здесь может быть ваш график работы. Данные добавляются после передачи проекта.'
+    locations: 'Первая студия: Иркутск, ул. Коммунистическая, 65/1. Вторая студия: Иркутск, микрорайон Берёзовый, 63 (Академгородок). Перед поездкой согласуйте время по телефону.',
+    booking: 'Для записи позвоните по номеру +7 (924) 541-94-99 или напишите в WhatsApp: wa.me/79245419499. Приём автомобилей проводится по предварительной записи.',
+    hours: 'Приём автомобилей осуществляется по предварительной записи. Уточните удобное время по телефону +7 (924) 541-94-99.',
+    contacts: 'Телефоны: +7 (924) 541-94-99 и +7 (3952) 499-499. Почта: djside1986@mail.ru. Для быстрой связи доступен WhatsApp по номеру +7 (924) 541-94-99.'
   };
   const setFaqOpen = open => {
     if (!faqPanel || !faqLauncher) return;
