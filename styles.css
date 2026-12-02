@@ -1561,3 +1561,90 @@ html,body,button,input,textarea,select{font-family:'Onest',Arial,sans-serif!impo
 .hero-video.is-unavailable{opacity:0}
 .hero-video-toggle{pointer-events:auto}
 @media(max-width:760px){.hero-visual{z-index:0!important}.hero-copy{position:relative;z-index:2}}
+
+
+/* SOBRDETAILING media and typography reliability patch */
+.hero-photo-frame{
+  isolation:isolate;
+  min-width:0;
+  min-height:620px;
+  height:620px;
+  background-color:#080d14;
+  background-image:
+    linear-gradient(110deg,rgba(5,9,15,.34),rgba(5,9,15,.08)),
+    url("https://sobrdetailing.ru/images/uploads/a9588d4e52f335a4a6f2caa0b8d8871c.jpg");
+  background-size:cover;
+  background-position:center;
+}
+.hero-video{
+  display:block;
+  position:absolute;
+  inset:0;
+  z-index:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:58% center;
+  opacity:1;
+}
+.hero-photo-frame::after{z-index:1}
+.hero-photo-label,.hero-index{z-index:2}
+.hero-copy{
+  width:100%;
+  max-width:620px;
+  min-width:0;
+  padding-inline:0;
+}
+.hero h1{
+  max-width:100%;
+  font-size:clamp(54px,6.6vw,94px);
+  line-height:.98;
+  overflow-wrap:normal;
+}
+.hero-lead{max-width:48ch}
+.service-layout,.service-list{min-width:0}
+.service-row{
+  grid-template-columns:32px minmax(0,1fr) 30px;
+  min-width:0;
+  gap:clamp(8px,1.2vw,16px);
+}
+.service-body{min-width:0}
+.service-body b{
+  display:block;
+  max-width:100%;
+  font-size:clamp(14px,1.15vw,17px);
+  line-height:1.3;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.service-body small{
+  display:block;
+  max-width:100%;
+  font-size:11px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+.service-row>.service-num{white-space:nowrap}
+@media(max-width:1050px){
+  .hero-copy{max-width:100%}
+  .hero h1{font-size:clamp(52px,6.5vw,78px)}
+  .service-body b{font-size:15px}
+}
+@media(max-width:760px){
+  .hero-photo-frame{height:440px;min-height:440px}
+  .hero-copy{width:100%;min-height:0;padding:0}
+  .hero h1{font-size:clamp(58px,14vw,86px);line-height:.98}
+  .hero-video{object-position:58% center}
+  .service-row{grid-template-columns:26px minmax(0,1fr) 28px;gap:9px;padding:16px 2px}
+  .service-body b{font-size:15px;line-height:1.32}
+  .service-body small{font-size:10px;line-height:1.5}
+}
+@media(max-width:390px){
+  .hero-photo-frame{height:365px;min-height:365px}
+  .service-row{grid-template-columns:24px minmax(0,1fr) 26px;gap:7px}
+  .service-body b{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-video{animation:none;transform:none}
+}
