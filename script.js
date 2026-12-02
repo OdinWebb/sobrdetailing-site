@@ -181,6 +181,13 @@
     faqMessages.replaceChildren(bubble);
   }));
 
+  document.querySelectorAll('[data-compare]').forEach(frame => {
+    const range = frame.querySelector('.compare-range');
+    const update = () => frame.style.setProperty('--split', range.value + '%');
+    range?.addEventListener('input', update);
+    update();
+  });
+
   const lightbox = document.getElementById('lightbox');
   const lightboxImage = document.getElementById('lightboxImage');
   const closeButton = document.getElementById('lightboxClose');
