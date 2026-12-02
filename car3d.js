@@ -21,6 +21,8 @@ if (host && canvas) {
       antialias: !mobile,
       powerPreference: 'high-performance'
     });
+    canvas.dataset.renderer = 'threejs-webgl';
+    host.dataset.modelLoaded = 'false';
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.7));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -115,6 +117,8 @@ if (host && canvas) {
         rig.rotation.y = longAxis === 'x' ? 0.13 : Math.PI / 2 + 0.13;
         rig.rotation.x = 0.012;
         scene.add(rig);
+        host.dataset.modelLoaded = 'true';
+        host.dataset.modelName = 'sport-sedan';
 
         const sparkleLights = [];
         for (let i = 0; i < 5; i++) {
@@ -171,6 +175,8 @@ if (host && canvas) {
       undefined,
       error => {
         console.error('SOBRDETAILING 3D vehicle failed to load:', error);
+        host.dataset.modelLoaded = 'false';
+        host.dataset.modelError = String(error?.message || error);
         host.classList.add('car3d-fallback');
       }
     );
