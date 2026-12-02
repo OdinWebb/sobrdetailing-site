@@ -295,6 +295,6 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button><img id="lightboxImage" alt="Фотография из портфолио SOBRDETAILING"></div>
   <a class="mobile-contact" href="#booking" >Записаться <span>↗</span></a>
-  <script src="script.js"></script><script src="preview.js"></script><script type="module" src="car3d.js"></script>
+  <script src="script.js"></script><script src="preview.js"></script><script type="module">import("./car3d.js").catch(error => { const host = document.getElementById("car3d"); if (host) { host.dataset.modelLoaded = "false"; host.dataset.modelError = String(error?.message || error); } console.error("SOBRDETAILING 3D module import failed:", error); });</script>
 </body>
 </html>
