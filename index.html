@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="preview.css">
 </head>
 <body>
   <div class="page-noise" aria-hidden="true"></div>
@@ -30,7 +30,11 @@
     <a class="header-cta" href="#contact" >Записаться <span>↗</span></a>
   </header>
 
-  <main>
+  <main><section class="motion-hero" id="motionHero">
+  <div class="motion-scene" aria-hidden="true"><div class="scene-grid"></div><div class="scene-orbit orbit-a"></div><div class="scene-orbit orbit-b"></div><div class="scene-car"><div class="car-roof"></div><div class="car-glass"></div><div class="car-body"></div><div class="car-front"></div><div class="car-wheel wheel-a"></div><div class="car-wheel wheel-b"></div><div class="car-light"></div><div class="car-reflection"></div></div><div class="scene-floor"></div></div>
+  <div class="motion-copy"><p class="motion-eyebrow"><span></span> SOBRDETAILING · ИРКУТСК</p><h1>СОХРАНЯЕМ<br>БЕЗУПРЕЧНЫЙ<br><em>ВИД АВТОМОБИЛЯ.</em></h1><p>Полировка, защита кузова и уход за салоном. Подберём решение под состояние автомобиля и ваши задачи.</p><div class="motion-actions"><a class="motion-button" href="#booking">Выбрать услугу <b>↗</b></a><a class="motion-link" href="#services">Изучить направления ↓</a></div><div class="motion-caption">CARE · DETAIL · PROTECTION <span>01 / IRKUTSK</span></div></div>
+  <div class="motion-side-note">PRECISION<br>IN EVERY DETAIL</div>
+</section>
     <section class="hero section-wrap">
       <div class="hero-copy reveal">
         <p class="eyebrow"><i></i> ДЕТЕЙЛИНГ И ЗАЩИТА АВТОМОБИЛЕЙ · ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ</p>
@@ -255,7 +259,16 @@
 
     
 
-<section class="locations section-wrap" id="locations">
+<section class="booking-section section-wrap" id="booking">
+  <div class="booking-intro"><p class="eyebrow"><i></i> ДЕМО-ЗАПИСЬ</p><h2>ЗАПЛАНИРУЙТЕ<br><em>УХОД ЗА АВТО.</em></h2><p>Понятная запись в несколько шагов. Выберите направление, удобную дату и время, затем оставьте контакт для обратной связи.</p><div class="booking-note"><b>Важно:</b> календарь и система уведомлений не подключены. Свободные интервалы ниже демонстрационные, заявка не отправляется в компанию.</div></div>
+  <form class="booking-card" id="demoBooking">
+    <div class="booking-progress"><span class="step-dot active">01</span><i></i><span class="step-dot">02</span><i></i><span class="step-dot">03</span></div>
+    <div class="booking-step active" data-step="1"><p class="step-label">ШАГ 01 / УСЛУГА</p><h3>Что хотите сделать?</h3><label class="field-label" for="bookingService">Направление работ</label><select id="bookingService" required><option value="">Выберите услугу</option><option>Детейлинг-полировка кузова</option><option>Защитная антигравийная плёнка</option><option>Керамическое покрытие</option><option>Химчистка салона</option><option>Детейлинг-мойка</option><option>Другая услуга / консультация</option></select><div class="service-hint" id="serviceHint">Стоимость и длительность уточняются после оценки автомобиля.</div><button class="booking-next" type="button" data-next>Продолжить <span>→</span></button></div>
+    <div class="booking-step" data-step="2"><p class="step-label">ШАГ 02 / ДАТА И ВРЕМЯ</p><h3>Когда вам удобно?</h3><label class="field-label" for="bookingDate">Дата</label><input id="bookingDate" type="date" required><label class="field-label" for="bookingTime">Демонстрационный интервал</label><select id="bookingTime" required><option value="">Выберите время</option><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option></select><p class="demo-slot-warning">Это пример временных слотов, не проверка реального расписания.</p><div class="booking-controls"><button class="booking-back" type="button" data-back>Назад</button><button class="booking-next" type="button" data-next>Продолжить <span>→</span></button></div></div>
+    <div class="booking-step" data-step="3"><p class="step-label">ШАГ 03 / КОНТАКТ</p><h3>Как с вами связаться?</h3><label class="field-label" for="bookingName">Ваше имя</label><input id="bookingName" autocomplete="name" required placeholder="Имя"><label class="field-label" for="bookingPhone">Телефон</label><input id="bookingPhone" type="tel" autocomplete="tel" required placeholder="+7 ___ ___-__-__"><label class="field-label" for="bookingComment">Комментарий <small>(необязательно)</small></label><textarea id="bookingComment" rows="2" placeholder="Марка автомобиля, пожелания"></textarea><div class="booking-controls"><button class="booking-back" type="button" data-back>Назад</button><button class="booking-next" type="submit">Показать итог <span>↗</span></button></div></div>
+    <div class="booking-success" id="bookingSuccess" hidden><div class="success-mark">✓</div><p class="step-label">ДЕМО-ЗАЯВКА СФОРМИРОВАНА</p><h3>Спасибо! Всё готово для примера.</h3><p id="bookingSummary"></p><p class="demo-slot-warning">Заявка не отправлена в SOBRDETAILING: подключение CRM, календаря и уведомлений отсутствует.</p><button type="button" class="booking-back" id="bookingReset">Создать новую демонстрационную заявку</button></div>
+  </form>
+</section>\n<section class="locations section-wrap" id="locations">
     <div class="section-heading reveal">
       <div><p class="eyebrow"><i></i> КОНТАКТНАЯ ИНФОРМАЦИЯ</p><h2>Здесь может быть<br><em>ваш адрес.</em></h2></div>
       <p class="section-intro">Этот блок подготовлен для будущего владельца сайта. До передачи проекта реальные данные не размещаются.</p>
@@ -294,6 +307,6 @@
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии" hidden><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button><img id="lightboxImage" alt="Фотография из портфолио ODIN DETAILING 01"></div>
   <a class="mobile-contact" href="#contact" >Посмотреть проект <span>↗</span></a>
-  <script src="script.js"></script>
+  <script src="script.js"></script><script src="preview.js"></script>
 </body>
 </html>
