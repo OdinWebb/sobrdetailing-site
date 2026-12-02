@@ -60,3 +60,9 @@
 .location-contact-links a:hover{background:#e6edf3;color:#10151a}
 .location-card h3{font-size:clamp(22px,2.8vw,32px)}
 @media(max-width:700px){.location-map iframe{height:280px}.location-map-caption{flex-direction:column;gap:8px}}
+
+/* Native GLB viewer: true real-time 3D, not a photographic hero. */
+.scene-car model-viewer{position:absolute;inset:0;display:block;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-color:#aebdca;--progress-bar-height:2px;outline:none}
+.scene-car.is-loaded model-viewer{opacity:1}
+.scene-car model-viewer::part(default-progress-bar){background:#aebdca;height:2px}
+.scene-car.car3d-fallback::after{content:"3D-МОДЕЛЬ ВРЕМЕННО НЕДОСТУПНА";position:absolute;inset:auto 0 16px;text-align:center;color:#b7c3ce;font-size:10px;letter-spacing:.18em;pointer-events:none}
