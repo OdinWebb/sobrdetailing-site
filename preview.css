@@ -34,3 +34,29 @@
  .motion-caption{margin-top:300px}
 }
 @media(prefers-reduced-motion:reduce){.scene-car{animation:none!important}.car-specular,.car-glint{animation:none!important}}
+
+
+/* Hero stacking correction: keep WebGL scene above the hero background. */
+.motion-hero{isolation:isolate;position:relative}
+.motion-scene{z-index:0!important;pointer-events:none}
+.motion-hero:after{z-index:1!important;pointer-events:none}
+.motion-copy{z-index:3!important}
+.motion-side-note{z-index:2!important}
+.scene-car{z-index:0}
+.scene-car canvas{position:relative;z-index:1}
+.car-specular,.car-floor-reflection,.car-glint{z-index:2;pointer-events:none}
+@media(max-width:800px){
+ .motion-scene{z-index:0!important}
+ .motion-hero:after{z-index:1!important}
+ .motion-copy{z-index:3!important}
+ .scene-car{z-index:0}
+}
+.location-map{margin-top:28px;border:1px solid #35414b;background:#10161d;overflow:hidden}
+.location-map iframe{display:block;width:100%;height:360px;border:0;filter:grayscale(1) invert(.88) contrast(.82)}
+.location-map-caption{display:flex;justify-content:space-between;gap:20px;padding:14px 18px;color:#b9c4ce;font-size:12px}
+.location-map-caption a{color:#e7edf1;text-decoration:underline;text-underline-offset:4px}
+.location-contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.location-contact-links a{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;border:1px solid #46525e;color:#e6edf3;font-size:12px}
+.location-contact-links a:hover{background:#e6edf3;color:#10151a}
+.location-card h3{font-size:clamp(22px,2.8vw,32px)}
+@media(max-width:700px){.location-map iframe{height:280px}.location-map-caption{flex-direction:column;gap:8px}}
