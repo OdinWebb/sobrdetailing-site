@@ -16,3 +16,21 @@
 .service-detail-panel{position:relative;margin:34px 0 10px;padding:clamp(24px,4vw,48px);border:1px solid #39444f;background:linear-gradient(145deg,#151c23,#0c1116);scroll-margin-top:100px}.service-detail-panel[hidden]{display:none}.service-detail-close{position:absolute;right:18px;top:14px;background:none;border:0;color:#dce3e9;font-size:30px;cursor:pointer}.service-detail-content{max-width:760px}.service-detail-kicker{display:block;color:#9daab6;font-size:10px;letter-spacing:.18em;margin:28px 0 12px}.service-detail-content h3{font-size:clamp(28px,4vw,44px);line-height:1.05;margin:0 0 18px}.service-detail-content>p{color:#b5c0ca;line-height:1.7;max-width:680px}.service-detail-content h4{margin:28px 0 12px;font-size:14px}.service-detail-content ul{padding-left:19px;color:#c7d0d8;line-height:1.8}.service-detail-note{padding:14px 16px;border-left:2px solid #8795a3;background:#171d24;font-size:12px}.service-detail-content .button{display:inline-flex;margin-top:12px}
 @media(max-width:800px){.scene-car{top:61%;left:53%;width:112vw;height:390px}.scene-car canvas{width:100%;height:100%}.service-detail-panel{padding:24px 18px}.service-detail-close{right:10px;top:8px}}
 @media(prefers-reduced-motion:reduce){.car-specular,.car-glint{animation:none!important;opacity:.2}}
+
+
+/* Real GLB vehicle from ODIN DETAILING 02 — cinematic hero refinement */
+.motion-hero{min-height:790px}
+.motion-scene{inset:0 0 0 26%;opacity:1}
+.scene-car{width:min(1120px,92vw);height:620px;top:53%;left:59%;filter:drop-shadow(0 52px 44px #000e)}
+.scene-car canvas{width:100%;height:100%;display:block}
+.car-specular{inset:8% 5% 24%;background:linear-gradient(108deg,transparent 24%,#f4f8fc27 43%,transparent 56%);mix-blend-mode:screen}
+.car-floor-reflection{left:10%;right:5%;bottom:10%;height:34px;opacity:.95}
+@media(max-width:800px){
+ .motion-hero{min-height:790px}
+ .motion-scene{inset:35% -22% 0 -10%}
+ .scene-car{top:60%;left:55%;width:125vw;height:460px;filter:drop-shadow(0 28px 28px #000d)}
+ .motion-copy{z-index:3}
+ .motion-hero:after{background:linear-gradient(180deg,#090c10 0%,#090c10e8 34%,#090c1070 60%,transparent 86%)}
+ .motion-caption{margin-top:300px}
+}
+@media(prefers-reduced-motion:reduce){.scene-car{animation:none!important}.car-specular,.car-glint{animation:none!important}}
