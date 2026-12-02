@@ -1,5 +1,6 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js';
 import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/environments/RoomEnvironment.js';
 
 const host = document.getElementById('car3d');
 const canvas = document.getElementById('car3dCanvas');
@@ -23,12 +24,20 @@ if (host && canvas) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.7));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.32;
+    renderer.setClearColor(0x000000, 0);
     renderer.shadowMap.enabled = !mobile;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0x0b1117, 15, 34);
+    scene.fog = new THREE.Fog(0x0b1117, 19, 42);
+    // Procedural studio environment gives metallic paint real reflections without a photo backdrop.
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const studioEnvironment = new RoomEnvironment();
+    scene.environment = pmrem.fromScene(studioEnvironment, 0.04).texture;
+    scene.environmentIntensity = 1.35;
+    studioEnvironment.dispose?.();
+    pmrem.dispose();
 
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
     camera.position.set(5.7, 3.1, 7.5);
@@ -42,11 +51,11 @@ if (host && canvas) {
     key.shadow.mapSize.set(1024, 1024);
     scene.add(key);
 
-    const rim = new THREE.DirectionalLight(0xb9d0e5, 2.7);
+    const rim = new THREE.DirectionalLight(0xd6e7f6, 3.4);
     rim.position.set(-5, 3, -4);
     scene.add(rim);
 
-    const side = new THREE.DirectionalLight(0x879eae, 1.15);
+    const side = new THREE.DirectionalLight(0x9db6c9, 1.65);
     side.position.set(4, 2, -6);
     scene.add(side);
 
@@ -91,7 +100,8 @@ if (host && canvas) {
           const materials = Array.isArray(object.material) ? object.material : [object.material];
           materials.forEach(material => {
             if (!material) return;
-            if ('envMapIntensity' in material) material.envMapIntensity = 1.25;
+            if ('envMapIntensity' in material) material.envMapIntensity = 1.65;
+            if ('metalness' in material) material.metalness = Math.min(0.92, Math.max(material.metalness, 0.58));
             if ('roughness' in material && material.roughness > 0.48) {
               material.roughness = Math.max(0.28, material.roughness * 0.82);
             }
@@ -160,12 +170,12 @@ if (host && canvas) {
       },
       undefined,
       error => {
-        console.error('ODIN DETAILING 3D vehicle failed to load:', error);
+        console.error('SOBRDETAILING 3D vehicle failed to load:', error);
         host.classList.add('car3d-fallback');
       }
     );
   } catch (error) {
-    console.error('ODIN DETAILING WebGL initialization failed:', error);
+    console.error('SOBRDETAILING WebGL initialization failed:', error);
     host.classList.add('car3d-fallback');
   }
 }
