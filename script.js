@@ -15,29 +15,41 @@
     }));
   }
 
-  // Cinematic hero: autoplay when allowed, retain an explicit user-activated fallback.
+  // Cinematic hero: set muted state explicitly, retry once media is ready,
+  // and keep a real user-activated fallback if autoplay is restricted.
   const heroVideo = document.querySelector('.hero-video');
   const heroVideoToggle = document.getElementById('heroVideoToggle');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.defaultMuted = true;
+    heroVideo.playsInline = true;
     const syncHeroVideo = () => {
       if (reduceMotion.matches || document.hidden) {
         heroVideo.pause();
         return;
       }
+      if (!heroVideo.paused && !heroVideo.ended) return;
       const playAttempt = heroVideo.play();
       if (playAttempt && typeof playAttempt.then === 'function') {
-        playAttempt.then(() => { if (heroVideoToggle) heroVideoToggle.hidden = true; })
-          .catch(() => { if (heroVideoToggle) heroVideoToggle.hidden = false; });
+        playAttempt.then(() => {
+          if (heroVideoToggle) heroVideoToggle.hidden = true;
+          heroVideo.classList.remove('is-unavailable');
+        }).catch(() => {
+          if (heroVideoToggle) heroVideoToggle.hidden = false;
+        });
       }
     };
     heroVideoToggle?.addEventListener('click', () => {
+      heroVideo.muted = true;
       const playAttempt = heroVideo.play();
       if (playAttempt && typeof playAttempt.then === 'function') {
         playAttempt.then(() => { if (heroVideoToggle) heroVideoToggle.hidden = true; })
           .catch(() => { if (heroVideoToggle) heroVideoToggle.hidden = false; });
       }
     });
+    heroVideo.addEventListener('loadedmetadata', syncHeroVideo);
+    heroVideo.addEventListener('canplay', syncHeroVideo);
     heroVideo.addEventListener('loadeddata', () => heroVideo.classList.remove('is-unavailable'));
     heroVideo.addEventListener('error', () => {
       heroVideo.classList.add('is-unavailable');
@@ -162,6 +174,7 @@
     document.querySelectorAll('[data-service]').forEach(row => row.setAttribute('aria-expanded', 'false'));
     const panel = document.createElement('article');
     panel.className = 'service-expanded';
+    panel.id = 'service-detail';
     panel.innerHTML = `
       <div class="service-expanded-top"><span>ПОДРОБНО ОБ УСЛУГЕ</span><span>${link.querySelector('.service-num')?.textContent || ''} / SOBRDETAILING</span></div>
       <h3>${item.title}</h3>
